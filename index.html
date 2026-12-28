@@ -460,6 +460,14 @@
     border-color:rgba(230,200,122,.9);
     box-shadow:0 10px 28px rgba(0,0,0,.28);
   }
+  .send-button.outline{
+    background:transparent; color:var(--gold-soft);
+    border:2px solid var(--gold); box-shadow:none; margin-top:14px;
+  }
+  .copy-note{
+    margin-top:16px; text-align:center; font-size:19px; font-weight:700;
+    line-height:1.6; color:var(--gold-soft);
+  }
   .add-button:disabled, .send-button:disabled{
     opacity:.4; cursor:default; box-shadow:none;
   }
@@ -621,9 +629,16 @@
       <div class="label">ရွေးထားသောလက်မှတ်များ</div>
       <div id="orderList"></div>
       <div class="order-total" id="orderTotal"></div>
-      <button type="button" class="send-button" id="sendOrder" disabled>
-        ရှမ်းချိုရားသို့ပို့ရန်
+      <button type="button" class="send-button" id="sendWhatsApp" disabled>
+        ရှမ်းချိုရားသို့ပို့ရန် · WhatsApp
       </button>
+      <button type="button" class="send-button outline" id="sendMessenger" disabled>
+        ရှမ်းချိုရားသို့ပို့ရန် · Messenger
+      </button>
+      <button type="button" class="send-button outline" id="sendIMessage" disabled>
+        ရှမ်းချိုရားသို့ပို့ရန် · iMessage
+      </button>
+      <div class="copy-note" id="copyNote" hidden aria-live="polite">စာကို ကူးယူပြီးပါပြီ — Messenger တွင် ကပ်ထည့်ပါ</div>
     </section>
 
     <footer class="as-of"></footer>
@@ -780,7 +795,8 @@
    "additionalBall", "latestGroup1", "latestChecks", "historyList", "showMore",
    "homeView", "historyView", "openHistory", "closeHistory", "historyHeading",
    "buyView", "openBuy", "closeBuy", "buyHeading", "favCards", "pick6", "pick7",
-   "quickPick", "clearPick", "pickCounter", "numberPad", "addCustom", "orderList", "orderTotal", "sendOrder"
+   "quickPick", "clearPick", "pickCounter", "numberPad", "addCustom", "orderList", "orderTotal",
+   "sendWhatsApp", "sendMessenger", "sendIMessage", "copyNote"
   ].forEach(function (id) { els[id] = document.getElementById(id); });
   var asOfEls = document.querySelectorAll(".as-of");
 
@@ -1179,7 +1195,9 @@
     }
     els.orderTotal.innerHTML =
       'စုစုပေါင်း <span class="total-amount">$' + orderTotal() + "</span>";
-    els.sendOrder.disabled = order.length === 0;
+    els.sendWhatsApp.disabled = order.length === 0;
+    els.sendMessenger.disabled = order.length === 0;
+    els.sendIMessage.disabled = order.length === 0;
     renderFavCards();
   }
 
@@ -1199,10 +1217,40 @@
     return lines.join("\n");
   }
 
-  els.sendOrder.addEventListener("click", function () {
+  els.sendWhatsApp.addEventListener("click", function () {
     if (!order.length) return;
     window.location.href = "https://wa.me/" + WHATSAPP_NUMBER +
       "?text=" + encodeURIComponent(orderMessage());
+  });
+
+  els.sendIMessage.addEventListener("click", function () {
+    if (!order.length) return;
+    window.location.href = "sms:+" + WHATSAPP_NUMBER +
+      "?&body=" + encodeURIComponent(orderMessage());
+  });
+
+  /* m.me cannot prefill text: copy the draft, then open the chat
+     so she only has to paste and send. */
+  els.sendMessenger.addEventListener("click", function () {
+    if (!order.length) return;
+    var text = orderMessage();
+    var openChat = function () {
+      window.open("https://m.me/ghanashyamghimire91", "_blank");
+    };
+    var copied = function () { els.copyNote.hidden = false; openChat(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(copied, openChat);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) copied(); else openChat();
+    }
   });
 
   renderPad();
