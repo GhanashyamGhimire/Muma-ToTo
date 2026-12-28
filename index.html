@@ -679,13 +679,13 @@
           '<div class="set-name">' + set.my + "</div>" +
           '<div class="balls small" role="img" aria-label="' + esc(ballsLabel) + '">' +
             balls + "</div>" +
-          '<div class="match-count">နောက်ဆုံးထွက်ပေါက်ဂဏာန်းနှင့် ' +
+          '<div class="match-count">နောက်ဆုံးထွက်ပေါက်ဂဏန်းနှင့် ' +
             '<span class="count-num">' + myNum(count) + "</span> လုံးတူညီ</div></div>";
       }).join("");
 
       if (winners.length) {
         els.winDetail.textContent = winners.map(function (w) {
-          return w.set.my + " — နောက်ဆုံးထွက်ပေါက်ဂဏာန်းနှင့် " +
+          return w.set.my + " — နောက်ဆုံးထွက်ပေါက်ဂဏန်းနှင့် " +
             myNum(w.matches) + " လုံးတူညီ 😍";
         }).join(" · ");
         els.winBanner.classList.add("show");
