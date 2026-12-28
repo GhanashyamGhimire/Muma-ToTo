@@ -322,6 +322,14 @@
   .win-banner.show{ display:block; }
   .win-banner .win-my{ font-size:clamp(28px,8vw,38px); font-weight:800; line-height:1.45; }
   .win-banner .win-detail{ font-size:18px; font-weight:600; margin-top:10px; line-height:1.65; }
+  .win-prize-big{
+    margin-top:14px; text-align:center;
+    font-family:Georgia, "Times New Roman", serif;
+    font-size:clamp(38px,11vw,54px); font-weight:900; line-height:1.2;
+    color:var(--gold-soft);
+    text-shadow:0 4px 24px rgba(201,164,92,.45);
+  }
+  .win-banner .win-amount{ font-size:26px; font-weight:900; }
 
   footer{
     text-align:center; padding:8px 0 6px;
@@ -1104,14 +1112,19 @@
           '<div class="balls small" role="img" aria-label="' + esc(ballsLabel) + '">' +
             balls + "</div>" +
           '<div class="match-count">နောက်ဆုံးထွက်ပေါက်ဂဏန်းနှင့် ' +
-            '<span class="count-num">' + myNum(count) + "</span> လုံးတူညီ" +
-            esc(prizeSuffix(prize)) + "</div></div>";
+            '<span class="count-num">' + myNum(count) + "</span> လုံးတူညီ</div>" +
+          (prize ? '<div class="win-prize-big">😍 ' +
+            esc(prize.amount ? money(prize.amount) : GROUP_MY[prize.group]) +
+            "</div>" : "") + "</div>";
       }).join("");
 
       if (winners.length) {
-        els.winDetail.textContent = winners.map(function (w) {
-          return w.set.my + " — နောက်ဆုံးထွက်ပေါက်ဂဏန်းနှင့် " +
-            myNum(w.matches) + " လုံးတူညီ" + prizeSuffix(w.prize);
+        els.winDetail.innerHTML = winners.map(function (w) {
+          var amt = w.prize && w.prize.amount ? money(w.prize.amount)
+                    : (w.prize ? GROUP_MY[w.prize.group] : "");
+          return esc(w.set.my) + " — နောက်ဆုံးထွက်ပေါက်ဂဏန်းနှင့် " +
+            myNum(w.matches) + " လုံးတူညီ" +
+            (amt ? ' 😍 <span class="win-amount">' + esc(amt) + "</span>" : "");
         }).join(" · ");
         els.winBanner.classList.add("show");
       } else {
