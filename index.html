@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Muma's TOTO</title>
+<meta name="theme-color" content="#1d1430">
+<meta name="description" content="Muma's TOTO — next draw, latest result and past results.">
+<meta property="og:title" content="မူမား TOTO">
+<meta property="og:description" content="Muma's TOTO — next draw, latest result and past results.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#1d1430;
+    --bg2:#2a1c44;
+    --card:#2e2149;
+    --card2:#352758;
+    --line:rgba(232,184,75,.28);
+    --gold:#e8b84b;
+    --gold-soft:#f5d78a;
+    --cream:#fff6e3;
+    --muted:#cfc3e8;
+    --faint:#a99ac9;
+    --ink:#2a1c10;
+  }
+  html{ background:var(--bg); }
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:"Noto Sans Myanmar", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color:var(--cream);
+    background:
+      radial-gradient(1.5px 1.5px at 12% 8%, rgba(245,215,138,.85) 50%, transparent 51%),
+      radial-gradient(1px 1px at 84% 5%, rgba(255,246,227,.7) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 68% 16%, rgba(245,215,138,.6) 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 22%, rgba(255,246,227,.55) 50%, transparent 51%),
+      radial-gradient(1px 1px at 93% 28%, rgba(245,215,138,.65) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 6% 38%, rgba(255,246,227,.45) 50%, transparent 51%),
+      radial-gradient(900px 520px at 50% -8%, #45306e 0%, rgba(69,48,110,0) 62%),
+      linear-gradient(180deg, var(--bg2) 0%, var(--bg) 340px, #170f28 100%);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  main{
+    max-width:720px;
+    margin:0 auto;
+    padding:34px 20px 30px;
+  }
+
+  /* ---------- title ---------- */
+  .title{ text-align:center; padding:6px 0 26px; }
+  .title .ornament{
+    color:var(--gold); font-size:15px; letter-spacing:.55em; text-indent:.55em;
+    margin-bottom:12px;
+  }
+  .title h1{
+    margin:0; font-size:clamp(40px,11vw,58px); line-height:1.25; font-weight:800;
+    letter-spacing:.01em;
+  }
+  .title h1 .toto{
+    font-family:"DM Serif Display", Georgia, serif; font-weight:400;
+    color:var(--gold-soft); letter-spacing:.04em;
+  }
+  .title .en{
+    margin-top:4px; font-size:14px; letter-spacing:.28em; text-indent:.28em;
+    text-transform:uppercase; color:var(--faint);
+  }
+
+  /* ---------- cards ---------- */
+  .card{
+    background:linear-gradient(180deg, var(--card2), var(--card));
+    border:1px solid var(--line);
+    border-radius:26px;
+    padding:26px 22px;
+    margin-bottom:20px;
+    box-shadow:0 18px 40px rgba(0,0,0,.35);
+  }
+  .label{
+    text-align:center; font-size:19px; font-weight:700; color:var(--gold-soft);
+    line-height:1.5;
+  }
+  .label .en, .en-sub{
+    display:block; font-size:12.5px; font-weight:500; letter-spacing:.22em;
+    text-indent:.22em; text-transform:uppercase; color:var(--faint); margin-top:2px;
+  }
+
+  /* ---------- next draw ---------- */
+  .next{ text-align:center; border-color:rgba(232,184,75,.5); }
+  .draw-name{ font-size:clamp(26px,7vw,34px); font-weight:800; line-height:1.45; margin-top:10px; }
+  .draw-name .en-sub{ letter-spacing:.18em; }
+  .draw-when{ margin-top:12px; font-size:19px; line-height:1.65; color:var(--cream); }
+  .draw-when .en{ display:block; font-size:14.5px; color:var(--muted); }
+  .prize-rule{
+    display:flex; align-items:center; gap:14px; margin:22px 6px 4px;
+    color:var(--gold); font-size:13px;
+  }
+  .prize-rule::before,.prize-rule::after{
+    content:""; flex:1; height:1px;
+    background:linear-gradient(90deg, transparent, var(--line), transparent);
+  }
+  .prize-label{ font-size:18px; font-weight:600; color:var(--muted); margin-top:8px; }
+  .prize-label .en{ font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--faint); margin-left:8px; }
+  .prize-big{
+    font-size:clamp(52px,15vw,76px); font-weight:800; line-height:1.3;
+    color:var(--gold-soft);
+    text-shadow:0 4px 26px rgba(232,184,75,.35);
+  }
+  .prize-amount{
+    font-family:"DM Serif Display", Georgia, serif;
+    font-size:clamp(26px,7.5vw,36px); letter-spacing:.03em; color:var(--cream);
+    margin-top:2px;
+  }
+
+  .countdown{
+    display:flex; justify-content:center; gap:10px; margin-top:26px;
+  }
+  .cd{
+    flex:1; max-width:118px;
+    background:rgba(23,15,40,.55);
+    border:1px solid rgba(232,184,75,.22);
+    border-radius:16px; padding:12px 4px 10px;
+  }
+  .cd .num{
+    font-size:clamp(28px,8vw,38px); font-weight:800; line-height:1.25;
+    font-variant-numeric:tabular-nums;
+  }
+  .cd .unit{ font-size:15px; color:var(--muted); line-height:1.5; }
+  .cd .unit .en{
+    display:block; font-size:10.5px; letter-spacing:.2em; text-indent:.2em;
+    text-transform:uppercase; color:var(--faint);
+  }
+
+  /* ---------- balls ---------- */
+  .balls{
+    display:flex; justify-content:center; gap:clamp(6px,2vw,12px);
+    margin-top:18px;
+  }
+  .ball{
+    position:relative; flex:0 1 68px; width:68px; aspect-ratio:1;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:clamp(19px,5.6vw,27px); font-weight:800;
+    font-variant-numeric:tabular-nums;
+    color:#33241a;
+    background:radial-gradient(circle at 32% 28%, #ffffff 0%, #fdf3dc 42%, #ecd9ae 78%, #d9bd7f 100%);
+    box-shadow:
+      inset 0 -6px 12px rgba(146,104,32,.35),
+      inset 0 4px 8px rgba(255,255,255,.9),
+      0 8px 18px rgba(0,0,0,.4);
+  }
+  .balls.small .ball{ flex-basis:56px; width:56px; font-size:clamp(16px,4.8vw,22px); }
+  .ball.gold{
+    color:var(--ink);
+    background:radial-gradient(circle at 32% 28%, #fff3cf 0%, #f5d78a 40%, #e8b84b 75%, #c08f27 100%);
+    box-shadow:
+      inset 0 -6px 12px rgba(122,82,10,.45),
+      inset 0 4px 8px rgba(255,255,255,.85),
+      0 8px 20px rgba(232,184,75,.35);
+  }
+  .ball.dim{
+    color:#8d7fb3;
+    background:radial-gradient(circle at 32% 28%, #4a3a6e 0%, #3a2c5c 55%, #2c2149 100%);
+    box-shadow:inset 0 -5px 10px rgba(0,0,0,.45), inset 0 3px 6px rgba(255,255,255,.14), 0 6px 14px rgba(0,0,0,.35);
+  }
+  .ball .love{
+    position:absolute; top:-11px; right:-11px; z-index:2;
+    font-size:23px; line-height:1;
+    filter:drop-shadow(0 3px 5px rgba(0,0,0,.55));
+  }
+  .ball .repeat{
+    position:absolute; left:50%; bottom:-10px; transform:translateX(-50%); z-index:2;
+    background:#fff6e3; color:#7a520a;
+    border:2px solid var(--gold); border-radius:999px;
+    padding:1px 8px 2px;
+    font-size:14px; font-weight:800; line-height:1.35; white-space:nowrap;
+    box-shadow:0 3px 8px rgba(0,0,0,.4);
+  }
+  .ball .plus{
+    position:absolute; top:-9px; right:-5px;
+    font-size:19px; font-weight:800; color:var(--gold-soft);
+    text-shadow:0 2px 6px rgba(0,0,0,.6);
+  }
+  .ball .plus.left{ right:auto; left:-5px; }
+
+  [hidden]{ display:none !important; }
+
+  /* ---------- past results button ---------- */
+  .history-button{
+    position:relative; display:block; width:100%;
+    min-height:92px; padding:20px 64px; margin-bottom:20px;
+    font-family:inherit; color:var(--cream); text-align:center; cursor:pointer;
+    background:linear-gradient(180deg, var(--card2), var(--card));
+    border:2px solid rgba(232,184,75,.65); border-radius:26px;
+    box-shadow:0 18px 40px rgba(0,0,0,.35);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .history-button:active{ background:linear-gradient(180deg, #3e2c63, var(--card2)); }
+  .history-button:focus-visible, .back-button:focus-visible{
+    outline:3px solid var(--gold-soft); outline-offset:3px;
+  }
+  .history-button .my{
+    display:block; font-size:clamp(23px,6.4vw,29px); font-weight:800; line-height:1.5;
+  }
+  .history-button .en{
+    display:block; font-size:13px; font-weight:600; letter-spacing:.2em;
+    text-indent:.2em; text-transform:uppercase; color:var(--gold-soft); margin-top:3px;
+  }
+  .history-button .arrow{
+    position:absolute; right:18px; top:50%; transform:translateY(-50%);
+    width:44px; height:44px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(180deg,#f5d78a,#e8b84b); color:#3a2703;
+    font-size:24px; font-weight:800; line-height:1;
+    box-shadow:0 6px 16px rgba(232,184,75,.35);
+  }
+
+  /* ---------- past results screen ---------- */
+  .back-button{
+    position:sticky; top:12px; z-index:5;
+    display:block; width:100%; min-height:84px;
+    padding:16px 64px; margin-bottom:22px;
+    font-family:inherit; color:#3a2703; text-align:center; cursor:pointer;
+    background:linear-gradient(180deg,#f5d78a,#e8b84b);
+    border:none; border-radius:26px;
+    box-shadow:0 14px 34px rgba(0,0,0,.4);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .back-button .my{
+    display:block; font-size:clamp(24px,6.6vw,30px); font-weight:800; line-height:1.45;
+  }
+  .back-button .en{
+    display:block; font-size:12.5px; font-weight:700; letter-spacing:.22em;
+    text-indent:.22em; text-transform:uppercase; margin-top:2px;
+  }
+  .back-button .arrow{
+    position:absolute; left:20px; top:50%; transform:translateY(-50%);
+    font-size:30px; font-weight:800; line-height:1;
+  }
+  .history-head{ text-align:center; padding:2px 0 24px; }
+  .history-head h2{
+    margin:0; font-size:clamp(28px,7.6vw,36px); font-weight:800; line-height:1.45;
+  }
+  .history-head h2:focus{ outline:none; }
+  .history-head .en{
+    display:block; font-size:13px; font-weight:500; letter-spacing:.24em;
+    text-indent:.24em; text-transform:uppercase; color:var(--faint); margin-top:4px;
+  }
+  .history-entry{ text-align:center; }
+  .history-date{ font-size:21px; font-weight:700; line-height:1.6; }
+  .history-date .en{
+    display:block; font-size:14px; font-weight:500; color:var(--muted); margin-top:1px;
+  }
+  .history-entry .balls{ margin-top:22px; margin-bottom:8px; }
+  .history-entry .ball{ flex-basis:50px; width:50px; font-size:20px; }
+  .history-additional{
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    margin-top:22px; font-size:16.5px; color:var(--muted);
+  }
+  .history-additional .en{
+    font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint);
+    margin-left:8px;
+  }
+  .history-additional .ball{ flex:0 0 46px; width:46px; font-size:19px; }
+  .history-entry .group1{ margin-top:20px; padding-top:16px; }
+  .history-matches{
+    margin-top:20px; border-top:1px solid var(--line); padding-top:14px;
+  }
+  .match-line{ margin:10px 0; font-size:18.5px; line-height:1.6; }
+  .match-line .set-label{ font-weight:700; }
+  .match-line .count-num{ color:var(--gold-soft); font-size:22px; font-weight:800; }
+  .match-line .en{ display:block; font-size:13.5px; color:var(--muted); }
+
+  /* ---------- latest result ---------- */
+  .result-date{ text-align:center; margin-top:10px; font-size:19px; line-height:1.65; }
+  .result-date .en{ display:block; font-size:14.5px; color:var(--muted); }
+  .winning-label{ text-align:center; margin-top:22px; font-size:17px; font-weight:600; color:var(--muted); }
+  .winning-label .en{ font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--faint); margin-left:8px; }
+  .additional{ text-align:center; margin-top:14px; font-size:16.5px; color:var(--muted); }
+  .additional .en{ font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); margin-left:8px; }
+  .additional .balls{ margin-top:10px; }
+  .group1{
+    text-align:center; margin:24px auto 0; max-width:460px;
+    border-top:1px solid var(--line); padding-top:18px;
+    font-size:18px; line-height:1.7;
+  }
+  .group1 strong{ color:var(--gold-soft); font-size:20px; }
+  .group1 .en{ display:block; font-size:14px; color:var(--muted); }
+
+  .check{ margin-top:26px; border-top:1px solid var(--line); padding-top:22px; }
+  .check + .check{ margin-top:24px; }
+  .check .set-name{ text-align:center; font-size:21px; font-weight:700; line-height:1.55; }
+  .check .set-name .en-sub{ margin-top:0; }
+  .match-count{
+    text-align:center; margin-top:16px;
+    font-size:19px; font-weight:700; line-height:1.6;
+  }
+  .match-count .count-num{ color:var(--gold-soft); font-size:23px; }
+  .match-count .en{ display:block; font-size:13.5px; font-weight:500; color:var(--muted); letter-spacing:.06em; }
+
+  /* ---------- win banner (shown only on a prize) ---------- */
+  .win-banner{
+    display:none; text-align:center;
+    background:linear-gradient(180deg,#f5d78a,#e8b84b);
+    color:#3a2703; border-radius:26px;
+    padding:26px 22px; margin-bottom:20px;
+    box-shadow:0 18px 44px rgba(232,184,75,.35);
+  }
+  .win-banner.show{ display:block; }
+  .win-banner .win-my{ font-size:clamp(28px,8vw,38px); font-weight:800; line-height:1.45; }
+  .win-banner .win-en{ font-size:15px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; margin-top:4px; }
+  .win-banner .win-detail{ font-size:18px; font-weight:600; margin-top:10px; line-height:1.65; }
+
+  footer{
+    text-align:center; padding:8px 0 6px;
+    font-size:15px; color:var(--faint); line-height:1.7;
+  }
+  footer .en{ display:block; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; }
+
+  @media (min-width:640px){
+    main{ padding-top:48px; }
+    .card{ padding:32px 36px; }
+    .history-entry{ padding:28px 36px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  /* ---------- show more (history batches) ---------- */
+  .show-more-button{
+    display:block; width:100%; min-height:84px;
+    padding:18px 40px; margin-bottom:20px;
+    font-family:inherit; color:var(--cream); text-align:center; cursor:pointer;
+    background:linear-gradient(180deg, var(--card2), var(--card));
+    border:2px solid rgba(232,184,75,.65); border-radius:26px;
+    box-shadow:0 18px 40px rgba(0,0,0,.35);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .show-more-button:active{ background:linear-gradient(180deg, #3e2c63, var(--card2)); }
+  .show-more-button:focus-visible{ outline:3px solid var(--gold-soft); outline-offset:3px; }
+  .show-more-button .my{ display:block; font-size:clamp(22px,6vw,27px); font-weight:800; line-height:1.5; }
+  .show-more-button .en{
+    display:block; font-size:12.5px; font-weight:600; letter-spacing:.2em;
+    text-indent:.2em; text-transform:uppercase; color:var(--gold-soft); margin-top:3px;
+  }
+</style>
+<body>
+<main>
+  <div id="homeView">
+
+  <header class="title">
+    <div class="ornament" aria-hidden="true">✦ ✦ ✦</div>
+    <h1>မူမား <span class="toto">TOTO</span></h1>
+    <div class="en">Muma&rsquo;s TOTO</div>
+  </header>
+
+  <!-- Win banner: appears here only when a set matches 3 or more numbers -->
+  <section class="win-banner" id="winBanner" aria-live="polite">
+    <div class="win-my">😍 ဆုပေါက်ပြီ! 😍</div>
+    <div class="win-en">You won a prize!</div>
+    <div class="win-detail" id="winDetail"></div>
+  </section>
+
+  <section class="card next" aria-label="Next draw">
+    <div class="label">နောက်ထွက် မဲ<span class="en">Next draw</span></div>
+    <div class="draw-name" id="drawName"></div>
+    <div class="draw-when" id="drawWhen"></div>
+
+    <div class="prize-rule" aria-hidden="true">✦</div>
+    <div class="prize-label">ပထမဆု<span class="en">Group 1</span></div>
+    <div class="prize-big" id="prizeBig"></div>
+    <div class="prize-amount" id="prizeAmount"></div>
+
+    <div class="countdown" id="countdown" aria-label="Time until the draw">
+      <div class="cd"><div class="num" id="cdDays">–</div><div class="unit">ရက်<span class="en">Days</span></div></div>
+      <div class="cd"><div class="num" id="cdHours">–</div><div class="unit">နာရီ<span class="en">Hours</span></div></div>
+      <div class="cd"><div class="num" id="cdMins">–</div><div class="unit">မိနစ်<span class="en">Minutes</span></div></div>
+      <div class="cd"><div class="num" id="cdSecs">–</div><div class="unit">စက္ကန့်<span class="en">Seconds</span></div></div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Latest result">
+    <div class="label">နောက်ဆုံး ရလဒ်<span class="en">Latest result</span></div>
+    <div class="result-date" id="resultDate"></div>
+
+    <div class="winning-label">ပေါက်ဂဏန်းများ<span class="en">Winning numbers</span></div>
+    <div class="balls" id="winningBalls" role="img"></div>
+
+    <div class="additional">
+      အပိုဂဏန်း<span class="en">Additional number</span>
+      <div class="balls small" id="additionalBall" role="img"></div>
+    </div>
+
+    <div id="latestGroup1"></div>
+    <div id="latestChecks"></div>
+  </section>
+
+  <button type="button" class="history-button" id="openHistory"
+          aria-controls="historyView" aria-expanded="false">
+    <span class="my">အရင်ထွက်ခဲ့သောရလဒ်များ</span>
+    <span class="en">Check past results</span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </button>
+
+  <footer class="as-of"></footer>
+
+  </div>
+
+  <section id="historyView" hidden aria-label="Past results">
+    <button type="button" class="back-button" id="closeHistory">
+      <span class="arrow" aria-hidden="true">←</span>
+      <span class="my">ပြန်သွားရန်</span>
+      <span class="en">Back</span>
+    </button>
+
+    <div class="history-head">
+      <h2 id="historyHeading" tabindex="-1">အရင်ထွက်ခဲ့သောရလဒ်များ<span class="en">Past results</span></h2>
+    </div>
+
+    <div id="historyList"></div>
+
+    <button type="button" class="show-more-button" id="showMore" hidden>
+      <span class="my">နောက်ထပ်ကြည့်ရန်</span>
+      <span class="en">Show more</span>
+    </button>
+
+    <footer class="as-of"></footer>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Apps Script feed URL (…/exec). Empty until the feed is deployed;
+     the baked-in snapshot below is shown until then, and whenever
+     the feed cannot be reached. */
+  var FEED_URL = "";
+
+  var HER_SETS = [
+    { my: "မွေးဂဏန်း", en: "Birth numbers", numbers: [3, 7, 9, 10, 26, 31] },
+    { my: "ကံစမ်းချင်တယ်", en: "Try my luck", numbers: [10, 15, 23, 29, 34, 46] }
+  ];
+  var FAVOURITES = [];
+  HER_SETS.forEach(function (set) {
+    set.numbers.forEach(function (n) {
+      if (FAVOURITES.indexOf(n) === -1) FAVOURITES.push(n);
+    });
+  });
+
+  /* Baked-in snapshot, as of 28 Dec 2026. Replaced by feed data when live. */
+  var SNAPSHOT = {
+    nextDraw: {
+      label_my: "နှစ်သစ်ကူး မဲ",
+      label_en: "New Year Draw",
+      datetime_sgt: "2027-01-01T21:30:00+08:00",
+      group1_estimate: 5000000
+    },
+    draws: [
+      { draw: 4247, date: "2026-12-28", winning: [3, 17, 20, 24, 26, 29], additional: 32, group1: 5943021, group1_status: "won:1" },
+      { draw: 4246, date: "2026-12-24", winning: [2, 3, 25, 26, 33, 47], additional: 48, group1: 3071601, group1_status: "not won" },
+      { draw: 4245, date: "2026-12-21", winning: [1, 3, 38, 40, 44, 46], additional: 34, group1: 1291143, group1_status: "not won" },
+      { draw: 4244, date: "2026-12-17", winning: [6, 11, 22, 25, 35, 39], additional: 29, group1: 2970872, group1_status: "won:2" },
+      { draw: 4243, date: "2026-12-14", winning: [7, 9, 17, 18, 45, 49], additional: 2, group1: 1267070, group1_status: "not won" },
+      { draw: 4242, date: "2026-12-10", winning: [16, 19, 28, 30, 38, 39], additional: 18, group1: null, group1_status: "" },
+      { draw: 4241, date: "2026-12-07", winning: [12, 14, 20, 21, 47, 48], additional: 40, group1: null, group1_status: "" },
+      { draw: 4240, date: "2026-12-03", winning: [6, 8, 9, 22, 34, 46], additional: 14, group1: 12386805, group1_status: "won:1" }
+    ],
+    updatedAt: "2026-12-28"
+  };
+
+  var MY_DIGITS = ["၀", "၁", "၂", "၃", "၄", "၅", "၆", "၇", "၈", "၉"];
+  var MY_WEEKDAYS = ["တနင်္ဂနွေ", "တနင်္လာ", "အင်္ဂါ", "ဗုဒ္ဓဟူး", "ကြာသပတေး", "သောကြာ", "စနေ"];
+  var MY_MONTHS = ["ဇန်နဝါရီ", "ဖေဖော်ဝါရီ", "မတ်", "ဧပြီ", "မေ", "ဇွန်",
+                   "ဇူလိုင်", "ဩဂုတ်", "စက်တင်ဘာ", "အောက်တိုဘာ", "နိုဝင်ဘာ", "ဒီဇင်ဘာ"];
+  var EN_WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var EN_MONTHS = ["January", "February", "March", "April", "May", "June",
+                   "July", "August", "September", "October", "November", "December"];
+
+  function myNum(n) {
+    return String(n).split("").map(function (c) {
+      return /\d/.test(c) ? MY_DIGITS[+c] : c;
+    }).join("");
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function money(n) {
+    return "$" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  /* "2026-12-28" -> {y, m, d, weekday} (weekday from UTC, timezone-safe) */
+  function parseDateOnly(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    return { y: y, m: mo, d: d, weekday: new Date(Date.UTC(y, mo - 1, d)).getUTCDay() };
+  }
+  function dateMy(p) {
+    return MY_WEEKDAYS[p.weekday] + "နေ့၊ " + myNum(p.d) + " " + MY_MONTHS[p.m - 1] + " " + myNum(p.y);
+  }
+  function dateEn(p) {
+    return EN_WEEKDAYS[p.weekday] + ", " + p.d + " " + EN_MONTHS[p.m - 1] + " " + p.y;
+  }
+
+  /* Draw datetime -> epoch ms + Singapore wall-clock parts for display.
+     Accepts "2027-01-01T21:30:00+08:00", "2027-01-01 21:30" (read as SGT),
+     or a UTC "…Z" string. */
+  function parseDrawDateTime(s) {
+    s = String(s || "").trim();
+    var m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2}))?)?\s*(Z|[+-]\d{2}:?\d{2})?$/.exec(s);
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var hh = m[4] == null ? 18 : +m[4], mm = m[5] == null ? 30 : +m[5], ss = +(m[6] || 0);
+    var offsetMin = 8 * 60; /* default: Singapore time */
+    if (m[7] === "Z") offsetMin = 0;
+    else if (m[7]) {
+      var sign = m[7][0] === "-" ? -1 : 1;
+      var digits = m[7].slice(1).replace(":", "");
+      offsetMin = sign * (+digits.slice(0, 2) * 60 + +digits.slice(2, 4));
+    }
+    var epoch = Date.UTC(y, mo - 1, d, hh, mm, ss) - offsetMin * 60000;
+    var sgt = new Date(epoch + 8 * 3600000);
+    return {
+      epoch: epoch,
+      date: { y: sgt.getUTCFullYear(), m: sgt.getUTCMonth() + 1, d: sgt.getUTCDate(), weekday: sgt.getUTCDay() },
+      hour: sgt.getUTCHours(), minute: sgt.getUTCMinutes()
+    };
+  }
+  function timeMy(hour, minute) {
+    var period = hour < 4 ? "ည" : hour < 12 ? "မနက်" : hour < 16 ? "နေ့လယ်" : hour < 19 ? "ညနေ" : "ည";
+    var h12 = hour % 12 === 0 ? 12 : hour % 12;
+    return period + " " + myNum(h12) + ":" + myNum(pad(minute));
+  }
+  function timeEn(hour, minute) {
+    var h12 = hour % 12 === 0 ? 12 : hour % 12;
+    return h12 + ":" + pad(minute) + (hour < 12 ? "am" : "pm");
+  }
+
+  /* Group 1 estimate in Burmese: ၅ သန်း / ၂.၅ သန်း / ၈ သိန်း */
+  function prizeBigMy(amount) {
+    function trim1(x) {
+      var r = Math.round(x * 10) / 10;
+      return String(r).replace(/\.0$/, "");
+    }
+    if (amount >= 1000000) return myNum(trim1(amount / 1000000)) + " သန်း";
+    if (amount >= 100000) return myNum(trim1(amount / 100000)) + " သိန်း";
+    return "";
+  }
+
+  function matchCount(setNumbers, winning) {
+    var count = 0;
+    for (var i = 0; i < setNumbers.length; i++) {
+      if (winning.indexOf(setNumbers[i]) !== -1) count++;
+    }
+    return count;
+  }
+  function loveBadge() {
+    return '<span class="love" aria-hidden="true">😍</span>';
+  }
+
+  /* group1_status: "won", "won:2" (shares), "not won", or empty */
+  function group1Line(draw) {
+    if (!draw.group1) return "";
+    var status = String(draw.group1_status || "").toLowerCase();
+    var my = "", en = "";
+    if (status.indexOf("not") !== -1) {
+      my = "ဘယ်သူမှ မပေါက်ပါ"; en = "not won";
+    } else if (status.indexOf("won") !== -1) {
+      var sharesMatch = /(\d+)/.exec(status);
+      var shares = sharesMatch ? +sharesMatch[1] : 1;
+      if (shares === 1) { my = "တစ်ဦး ပေါက်သွားသည်"; en = "won by one share"; }
+      else if (shares === 2) { my = "နှစ်ဦး ပေါက်သွားသည်"; en = "won by two shares"; }
+      else { my = myNum(shares) + " ဦး ပေါက်သွားသည်"; en = "won by " + shares + " shares"; }
+    }
+    var amount = money(draw.group1);
+    return '<p class="group1">ပထမဆု <strong>' + amount + "</strong>" +
+      (my ? " — " + my : "") +
+      '<span class="en">Group 1 ' + amount + (en ? " — " + en : "") + "</span></p>";
+  }
+
+  var els = {};
+  ["winBanner", "winDetail", "drawName", "drawWhen", "prizeBig", "prizeAmount",
+   "cdDays", "cdHours", "cdMins", "cdSecs", "resultDate", "winningBalls",
+   "additionalBall", "latestGroup1", "latestChecks", "historyList", "showMore",
+   "homeView", "historyView", "openHistory", "closeHistory", "historyHeading"
+  ].forEach(function (id) { els[id] = document.getElementById(id); });
+  var asOfEls = document.querySelectorAll(".as-of");
+
+  var countdownTarget = null;
+  function tick() {
+    if (countdownTarget == null) return;
+    var diff = Math.max(0, countdownTarget - Date.now());
+    var totalSecs = Math.floor(diff / 1000);
+    els.cdDays.textContent = myNum(Math.floor(totalSecs / 86400));
+    els.cdHours.textContent = myNum(pad(Math.floor((totalSecs % 86400) / 3600)));
+    els.cdMins.textContent = myNum(pad(Math.floor((totalSecs % 3600) / 60)));
+    els.cdSecs.textContent = myNum(pad(totalSecs % 60));
+  }
+  setInterval(tick, 1000);
+
+  var allDraws = [];
+  var repeatCounts = {};
+  var shownCount = 20;
+  var PAGE_SIZE = 20;
+
+  function historyEntryHtml(draw) {
+    var p = parseDateOnly(draw.date);
+    var ballsLabel = draw.winning.map(function (n) {
+      return FAVOURITES.indexOf(n) !== -1
+        ? n + " (her number, came up " + (repeatCounts[n] || 0) + " times in these draws)"
+        : String(n);
+    }).join(", ");
+    var balls = draw.winning.map(function (n) {
+      var badge = "";
+      if (FAVOURITES.indexOf(n) !== -1) {
+        badge = loveBadge() +
+          '<span class="repeat" aria-hidden="true">×' + myNum(repeatCounts[n] || 0) + "</span>";
+      }
+      return '<span class="ball gold">' + n + badge + "</span>";
+    }).join("");
+    var additionalIsFavourite = FAVOURITES.indexOf(draw.additional) !== -1;
+    var matches = HER_SETS.map(function (set) {
+      var count = matchCount(set.numbers, draw.winning);
+      return '<p class="match-line"><span class="set-label">' + set.my +
+             '</span> — <span class="count-num">' + myNum(count) + "</span> လုံးတူညီ" +
+             '<span class="en">' + set.en + " — " + count + " matched</span></p>";
+    }).join("");
+    return '<article class="card history-entry">' +
+      '<div class="history-date">' + (p ? dateMy(p) : esc(draw.date)) +
+        '<span class="en">' + (p ? dateEn(p) : "") +
+        (draw.draw ? " · Draw " + esc(draw.draw) : "") + "</span></div>" +
+      '<div class="balls" role="img" aria-label="Winning numbers ' +
+        esc(ballsLabel) + '">' + balls + "</div>" +
+      '<div class="history-additional"><span>အပိုဂဏန်း' +
+        '<span class="en">Additional number</span></span>' +
+        '<span class="ball gold" role="img" aria-label="Additional number ' +
+        draw.additional + (additionalIsFavourite ? " (her number)" : "") + '">' +
+        draw.additional +
+        '<span class="plus' + (additionalIsFavourite ? " left" : "") +
+        '" aria-hidden="true">+</span>' +
+        (additionalIsFavourite ? loveBadge() : "") +
+        "</span></div>" +
+      group1Line(draw) +
+      '<div class="history-matches">' + matches + "</div>" +
+      "</article>";
+  }
+
+  function renderHistory() {
+    els.historyList.innerHTML =
+      allDraws.slice(0, shownCount).map(historyEntryHtml).join("");
+    els.showMore.hidden = shownCount >= allDraws.length;
+  }
+  els.showMore.addEventListener("click", function () {
+    shownCount += PAGE_SIZE;
+    renderHistory();
+  });
+
+  function render(data) {
+    /* Next draw */
+    var nd = data.nextDraw || {};
+    var when = parseDrawDateTime(nd.datetime_sgt);
+    if (nd.label_my || nd.label_en) {
+      els.drawName.innerHTML = esc(nd.label_my || "") +
+        (nd.label_en ? '<span class="en-sub">' + esc(nd.label_en) + "</span>" : "");
+      els.drawName.hidden = false;
+    } else {
+      els.drawName.innerHTML = "";
+      els.drawName.hidden = true;
+    }
+    if (when) {
+      els.drawWhen.innerHTML =
+        dateMy(when.date) + " · " + timeMy(when.hour, when.minute) +
+        '<span class="en">' + dateEn(when.date) + " · " +
+        timeEn(when.hour, when.minute) + " Singapore time</span>";
+      countdownTarget = when.epoch;
+    }
+    var estimate = +nd.group1_estimate || 0;
+    els.prizeBig.textContent = estimate ? prizeBigMy(estimate) : "";
+    els.prizeAmount.textContent = estimate ? money(estimate) : "";
+    tick();
+
+    /* Latest result + her sets checked */
+    allDraws = data.draws || [];
+    repeatCounts = {};
+    allDraws.forEach(function (draw) {
+      draw.winning.forEach(function (n) {
+        if (FAVOURITES.indexOf(n) !== -1) {
+          repeatCounts[n] = (repeatCounts[n] || 0) + 1;
+        }
+      });
+    });
+
+    var latest = allDraws[0];
+    if (latest) {
+      var p = parseDateOnly(latest.date);
+      els.resultDate.innerHTML = (p ? dateMy(p) : esc(latest.date)) +
+        '<span class="en">' + (p ? dateEn(p) : "") + "</span>";
+      els.winningBalls.setAttribute("aria-label", latest.winning.join(", "));
+      els.winningBalls.innerHTML = latest.winning.map(function (n) {
+        return '<span class="ball gold">' + n + "</span>";
+      }).join("");
+      var addIsFavourite = FAVOURITES.indexOf(latest.additional) !== -1;
+      els.additionalBall.setAttribute("aria-label",
+        "Additional number " + latest.additional);
+      els.additionalBall.innerHTML =
+        '<span class="ball gold">' + latest.additional +
+        '<span class="plus' + (addIsFavourite ? " left" : "") +
+        '" aria-hidden="true">+</span>' +
+        (addIsFavourite ? loveBadge() : "") + "</span>";
+      els.latestGroup1.innerHTML = group1Line(latest);
+
+      var winners = [];
+      els.latestChecks.innerHTML = HER_SETS.map(function (set) {
+        var count = matchCount(set.numbers, latest.winning);
+        if (count >= 3) winners.push({ set: set, matches: count });
+        var ballsLabel = set.numbers.map(function (n) {
+          return latest.winning.indexOf(n) !== -1 ? n + " matched" : String(n);
+        }).join(", ");
+        var balls = set.numbers.map(function (n) {
+          var matched = latest.winning.indexOf(n) !== -1;
+          return '<span class="ball ' + (matched ? "gold" : "dim") + '">' + n +
+            (matched ? loveBadge() : "") + "</span>";
+        }).join("");
+        return '<div class="check">' +
+          '<div class="set-name">' + set.my +
+            '<span class="en-sub">' + set.en + "</span></div>" +
+          '<div class="balls small" role="img" aria-label="' + esc(ballsLabel) + '">' +
+            balls + "</div>" +
+          '<div class="match-count">နောက်ဆုံးထွက်ပေါက်ဂဏာန်းနှင့် ' +
+            '<span class="count-num">' + myNum(count) + "</span> လုံးတူညီ" +
+            '<span class="en">' + count + (count === 1 ? " number" : " numbers") +
+            " matched</span></div></div>";
+      }).join("");
+
+      if (winners.length) {
+        els.winDetail.textContent = winners.map(function (w) {
+          return w.set.my + " — နောက်ဆုံးထွက်ပေါက်ဂဏာန်းနှင့် " +
+            myNum(w.matches) + " လုံးတူညီ 😍 (" + w.set.en + ": " +
+            w.matches + " matched)";
+        }).join(" · ");
+        els.winBanner.classList.add("show");
+      } else {
+        els.winBanner.classList.remove("show");
+      }
+    }
+
+    /* Honest as-of footer: feed updatedAt when live, snapshot date otherwise */
+    var asOf = parseDateOnly(data.updatedAt) ||
+               parseDateOnly(latest && latest.date);
+    if (asOf) {
+      var footerHtml =
+        myNum(asOf.d) + " " + MY_MONTHS[asOf.m - 1] + " " + myNum(asOf.y) + " အထိ" +
+        '<span class="en">As of ' + asOf.d + " " + EN_MONTHS[asOf.m - 1] +
+        " " + asOf.y + "</span>";
+      for (var i = 0; i < asOfEls.length; i++) asOfEls[i].innerHTML = footerHtml;
+    }
+
+    shownCount = PAGE_SIZE;
+    renderHistory();
+  }
+
+  /* Validate/normalise feed data; fall back per-part to the snapshot */
+  function normalise(feed) {
+    if (!feed || typeof feed !== "object") return null;
+    var draws = (Array.isArray(feed.draws) ? feed.draws : []).filter(function (d) {
+      return d && Array.isArray(d.winning) && d.winning.length === 6 &&
+        d.winning.every(function (n) { return +n >= 1 && +n <= 49; }) &&
+        +d.additional >= 1 && +d.additional <= 49 && parseDateOnly(d.date);
+    }).map(function (d) {
+      return {
+        draw: d.draw || "",
+        date: String(d.date).slice(0, 10),
+        winning: d.winning.map(Number),
+        additional: +d.additional,
+        group1: +d.group1 || null,
+        group1_status: d.group1_status || ""
+      };
+    });
+    draws.sort(function (a, b) {
+      return (+b.draw || 0) - (+a.draw || 0) || (a.date < b.date ? 1 : -1);
+    });
+    draws = draws.slice(0, 300);
+
+    var nd = feed.nextDraw || {};
+    var nextOk = parseDrawDateTime(nd.datetime_sgt) && +nd.group1_estimate > 0;
+    if (!draws.length && !nextOk) return null;
+    return {
+      nextDraw: nextOk ? nd : SNAPSHOT.nextDraw,
+      draws: draws.length ? draws : SNAPSHOT.draws,
+      updatedAt: feed.updatedAt || (draws[0] && draws[0].date) || SNAPSHOT.updatedAt
+    };
+  }
+
+  function fetchFeed() {
+    if (!FEED_URL) return;
+    var options = { cache: "no-store" };
+    var controller = null;
+    if (typeof AbortController !== "undefined") {
+      controller = new AbortController();
+      options.signal = controller.signal;
+      setTimeout(function () { controller.abort(); }, 15000);
+    }
+    fetch(FEED_URL, options)
+      .then(function (res) {
+        if (!res.ok) throw new Error("feed " + res.status);
+        return res.json();
+      })
+      .then(function (feed) {
+        var data = normalise(feed);
+        if (data) render(data);
+      })
+      .catch(function () { /* keep showing last good state */ });
+  }
+
+  render(SNAPSHOT);
+  fetchFeed();
+  setInterval(fetchFeed, 15 * 60 * 1000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) fetchFeed();
+  });
+
+  /* Home <-> past results navigation */
+  els.openHistory.addEventListener("click", function () {
+    els.homeView.hidden = true;
+    els.historyView.hidden = false;
+    els.openHistory.setAttribute("aria-expanded", "true");
+    window.scrollTo(0, 0);
+    els.historyHeading.focus({ preventScroll: true });
+  });
+  function closeHistory() {
+    els.historyView.hidden = true;
+    els.homeView.hidden = false;
+    els.openHistory.setAttribute("aria-expanded", "false");
+    els.openHistory.scrollIntoView({ block: "center" });
+    els.openHistory.focus({ preventScroll: true });
+  }
+  els.closeHistory.addEventListener("click", closeHistory);
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !els.historyView.hidden) closeHistory();
+  });
+})();
+</script>
+</body>
+</html>
