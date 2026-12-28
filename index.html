@@ -64,7 +64,7 @@
   main{
     max-width:720px;
     margin:0 auto;
-    padding:26px 20px 30px;
+    padding:calc(30px + env(safe-area-inset-top,0px)) 20px 30px;
   }
 
   /* ---------- title / crest ---------- */
@@ -250,7 +250,7 @@
 
   /* ---------- past results screen ---------- */
   .back-button{
-    position:sticky; top:12px; z-index:5;
+    position:sticky; top:calc(12px + env(safe-area-inset-top,0px)); z-index:5;
     display:block; width:100%; min-height:84px;
     padding:16px 64px; margin-bottom:22px;
     font-family:inherit; color:#0a2e23; text-align:center; cursor:pointer;
@@ -329,7 +329,7 @@
   }
 
   @media (min-width:640px){
-    main{ padding-top:48px; }
+    main{ padding-top:calc(48px + env(safe-area-inset-top,0px)); }
     .card{ padding:32px 36px; }
     .history-entry{ padding:28px 36px; }
   }
