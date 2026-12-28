@@ -327,19 +327,21 @@
   .buy-head{ text-align:center; padding:2px 0 24px; }
   .buy-head h2{ margin:0; font-size:clamp(28px,7.6vw,36px); font-weight:800; line-height:1.45; }
   .buy-head h2:focus{ outline:none; }
+  #favCards{ display:flex; gap:14px; align-items:stretch; }
   .fav-card{
-    display:block; width:100%; text-align:center; cursor:pointer;
+    display:block; flex:1 1 0; min-width:0; text-align:center; cursor:pointer;
     font-family:inherit; color:var(--cream);
     background:linear-gradient(180deg, var(--card2), var(--card));
     border:2px solid var(--line); border-radius:26px;
-    padding:24px 18px 22px; margin-bottom:20px;
+    padding:20px 10px 18px; margin-bottom:20px;
     box-shadow:0 18px 40px rgba(0,0,0,.35);
     -webkit-tap-highlight-color:transparent;
   }
-  .fav-card .set-name{ display:block; font-size:24px; font-weight:700; line-height:1.55; }
-  .fav-card .balls{ margin-top:16px; }
+  .fav-card .set-name{ display:block; font-size:21px; font-weight:700; line-height:1.55; }
+  .fav-card .balls{ margin-top:14px; flex-wrap:wrap; gap:7px; }
+  .fav-card .ball{ flex-basis:42px; width:42px; font-size:18px; }
   .fav-card .fav-state{
-    display:block; margin-top:18px; font-size:19px; font-weight:700;
+    display:block; margin-top:14px; font-size:17px; font-weight:700;
     line-height:1.6; color:var(--muted);
   }
   .fav-card[aria-pressed="true"]{
@@ -360,6 +362,22 @@
   .system-toggle button[aria-pressed="true"]{
     background:linear-gradient(180deg,#f5d78a,#e8b84b); color:#3a2703;
     border-color:var(--gold-soft);
+  }
+  .quick-row{ display:flex; gap:12px; margin-top:12px; }
+  .quick-row button{
+    min-height:60px; padding:12px 8px; cursor:pointer;
+    font-family:inherit; font-weight:800; line-height:1.5;
+    border-radius:18px; -webkit-tap-highlight-color:transparent;
+  }
+  .quick-pick-button{
+    flex:2; font-size:21px; color:var(--cream);
+    background:linear-gradient(180deg, #43306a, #38275c);
+    border:2px solid rgba(232,184,75,.65);
+  }
+  .clear-pick-button{
+    flex:1; font-size:19px; color:var(--muted);
+    background:rgba(23,15,40,.55);
+    border:2px solid rgba(232,184,75,.35);
   }
   .pick-counter{
     margin-top:20px; font-size:22px; font-weight:800; line-height:1.6;
@@ -432,6 +450,7 @@
   }
   .order-total .total-amount{ color:var(--gold-soft); }
   .fav-card:focus-visible, .system-toggle button:focus-visible,
+  .quick-row button:focus-visible,
   .pad-ball:focus-visible, .add-button:focus-visible,
   .send-button:focus-visible, .remove-button:focus-visible{
     outline:3px solid var(--gold-soft); outline-offset:3px;
@@ -531,14 +550,17 @@
       <h2 id="buyHeading" tabindex="-1">ထီလက်မှတ်ဝယ်ရန်</h2>
     </div>
 
-    <div id="favCards"></div>
-
     <section class="card buy-card" aria-label="ကိုယ်တိုင်ရွေးရန်">
       <div class="label">ကိုယ်တိုင်ရွေးရန်</div>
 
       <div class="system-toggle" role="group" aria-label="ကိုယ်တိုင်ရွေးရန်">
         <button type="button" id="pick6" aria-pressed="true">၆ လုံး · $1</button>
         <button type="button" id="pick7" aria-pressed="false">စနစ် ၇ · ၇ လုံး · $7</button>
+      </div>
+
+      <div class="quick-row">
+        <button type="button" class="quick-pick-button" id="quickPick">🎲 ကျပန်းရွေးရန်</button>
+        <button type="button" class="clear-pick-button" id="clearPick">ရှင်းရန်</button>
       </div>
 
       <div class="pick-counter" id="pickCounter" aria-live="polite"></div>
@@ -548,6 +570,8 @@
         ဒီအတွဲကို ထည့်ရန်
       </button>
     </section>
+
+    <div id="favCards"></div>
 
     <section class="card buy-card" aria-label="ရွေးထားသောလက်မှတ်များ">
       <div class="label">ရွေးထားသောလက်မှတ်များ</div>
@@ -711,7 +735,7 @@
    "additionalBall", "latestGroup1", "latestChecks", "historyList", "showMore",
    "homeView", "historyView", "openHistory", "closeHistory", "historyHeading",
    "buyView", "openBuy", "closeBuy", "buyHeading", "favCards", "pick6", "pick7",
-   "pickCounter", "numberPad", "addCustom", "orderList", "orderTotal", "sendOrder"
+   "quickPick", "clearPick", "pickCounter", "numberPad", "addCustom", "orderList", "orderTotal", "sendOrder"
   ].forEach(function (id) { els[id] = document.getElementById(id); });
   var asOfEls = document.querySelectorAll(".as-of");
 
@@ -1036,6 +1060,21 @@
   }
   els.pick6.addEventListener("click", function () { setPickTarget(6); });
   els.pick7.addEventListener("click", function () { setPickTarget(7); });
+  els.quickPick.addEventListener("click", function () {
+    var pool = [];
+    for (var n = 1; n <= 49; n++) pool.push(n);
+    picked = [];
+    while (picked.length < pickTarget) {
+      var i = Math.floor(Math.random() * pool.length);
+      picked.push(pool.splice(i, 1)[0]);
+    }
+    picked.sort(function (a, b) { return a - b; });
+    renderPad();
+  });
+  els.clearPick.addEventListener("click", function () {
+    picked = [];
+    renderPad();
+  });
   els.addCustom.addEventListener("click", function () {
     if (picked.length !== pickTarget) return;
     order.push({ label: "ကိုယ်တိုင်ရွေး",
