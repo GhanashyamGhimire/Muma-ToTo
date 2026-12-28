@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Muma TOTO">
 <title>Muma's TOTO</title>
-<meta name="theme-color" content="#1d1430">
+<meta name="theme-color" content="#06231c">
 <meta name="description" content="မူမား TOTO">
 <meta property="og:title" content="Muma's TOTO">
 <meta property="og:description" content="မူမား TOTO">
@@ -31,17 +31,17 @@
 <style>
   * { box-sizing: border-box; }
   :root{
-    --bg:#1d1430;
-    --bg2:#2a1c44;
-    --card:#2e2149;
-    --card2:#352758;
-    --line:rgba(232,184,75,.28);
-    --gold:#e8b84b;
-    --gold-soft:#f5d78a;
-    --cream:#fff6e3;
-    --muted:#cfc3e8;
-    --faint:#a99ac9;
-    --ink:#2a1c10;
+    --bg:#06231c;
+    --bg2:#0a352a;
+    --card:#0d3d30;
+    --card2:#114636;
+    --line:rgba(201,164,92,.38);
+    --gold:#c9a45c;
+    --gold-soft:#e6c87a;
+    --cream:#f3e9d2;
+    --muted:#9fc4b2;
+    --faint:#7fa893;
+    --ink:#0a2e23;
   }
   html{ background:var(--bg); }
   body{
@@ -50,30 +50,53 @@
     font-family:"Noto Sans Myanmar", system-ui, -apple-system, "Segoe UI", sans-serif;
     color:var(--cream);
     background:
-      radial-gradient(1.5px 1.5px at 12% 8%, rgba(245,215,138,.85) 50%, transparent 51%),
-      radial-gradient(1px 1px at 84% 5%, rgba(255,246,227,.7) 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 68% 16%, rgba(245,215,138,.6) 50%, transparent 51%),
-      radial-gradient(1px 1px at 28% 22%, rgba(255,246,227,.55) 50%, transparent 51%),
-      radial-gradient(1px 1px at 93% 28%, rgba(245,215,138,.65) 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 6% 38%, rgba(255,246,227,.45) 50%, transparent 51%),
-      radial-gradient(900px 520px at 50% -8%, #45306e 0%, rgba(69,48,110,0) 62%),
-      linear-gradient(180deg, var(--bg2) 0%, var(--bg) 340px, #170f28 100%);
+      radial-gradient(1.5px 1.5px at 12% 8%, rgba(230,200,122,.85) 50%, transparent 51%),
+      radial-gradient(1px 1px at 84% 5%, rgba(243,233,210,.7) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 68% 16%, rgba(230,200,122,.6) 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 22%, rgba(243,233,210,.55) 50%, transparent 51%),
+      radial-gradient(1px 1px at 93% 28%, rgba(230,200,122,.65) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 6% 38%, rgba(243,233,210,.45) 50%, transparent 51%),
+      radial-gradient(760px 460px at 50% -6%, rgba(201,164,92,.20) 0%, rgba(201,164,92,0) 62%),
+      linear-gradient(180deg, var(--bg2) 0%, var(--bg) 340px, #041a14 100%);
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
     -webkit-font-smoothing:antialiased;
   }
   main{
     max-width:720px;
     margin:0 auto;
-    padding:34px 20px 30px;
+    padding:26px 20px 30px;
   }
 
-  /* ---------- title ---------- */
-  .title{ text-align:center; padding:6px 0 26px; }
+  /* ---------- title / crest ---------- */
+  .title{ text-align:center; padding:2px 0 24px; position:relative; }
+  .crest{
+    position:relative; width:124px; height:124px; margin:0 auto 16px;
+  }
+  .crest::before{
+    content:""; position:absolute; inset:-34px;
+    background:radial-gradient(circle, rgba(201,164,92,.28) 0%, rgba(201,164,92,0) 68%);
+    pointer-events:none;
+  }
+  .crest img{
+    position:relative; width:124px; height:124px; border-radius:50%;
+    object-fit:cover; display:block;
+    border:1.5px solid var(--gold);
+    box-shadow:0 0 0 5px rgba(201,164,92,.14), 0 12px 30px rgba(0,0,0,.35);
+  }
+  .title-rule{
+    display:flex; align-items:center; gap:14px; margin:16px 34px 0;
+    color:var(--gold); font-size:12px;
+  }
+  .title-rule::before,.title-rule::after{
+    content:""; flex:1; height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
   .title .ornament{
     color:var(--gold); font-size:15px; letter-spacing:.55em; text-indent:.55em;
     margin-bottom:12px;
   }
   .title h1{
+    font-family:Georgia, "Times New Roman", "Noto Sans Myanmar", serif;
     margin:0; font-size:clamp(40px,11vw,58px); line-height:1.25; font-weight:800;
     letter-spacing:.01em;
   }
@@ -86,19 +109,19 @@
   .card{
     background:linear-gradient(180deg, var(--card2), var(--card));
     border:1px solid var(--line);
-    border-radius:26px;
+    border-radius:20px;
     padding:26px 22px;
     margin-bottom:20px;
-    box-shadow:0 18px 40px rgba(0,0,0,.35);
+    box-shadow:0 10px 28px rgba(0,0,0,.28);
   }
   .label{
-    text-align:center; font-size:23px; font-weight:700; color:var(--gold-soft);
+    text-align:center; font-size:20px; font-weight:700; color:var(--gold-soft); letter-spacing:.14em;
     line-height:1.5;
   }
 
   /* ---------- next draw ---------- */
-  .next{ text-align:center; border-color:rgba(232,184,75,.5); }
-  .draw-name{ font-size:clamp(26px,7vw,34px); font-weight:800; line-height:1.45; margin-top:10px; }
+  .next{ text-align:center; border-color:rgba(201,164,92,.5); }
+  .draw-name{ font-family:Georgia, "Times New Roman", "Noto Sans Myanmar", serif; font-size:clamp(26px,7vw,34px); font-weight:800; line-height:1.45; margin-top:10px; }
   .draw-when{ margin-top:12px; font-size:21px; line-height:1.65; color:var(--cream); }
   .prize-rule{
     display:flex; align-items:center; gap:14px; margin:22px 6px 4px;
@@ -110,9 +133,9 @@
   }
   .prize-label{ font-size:20px; font-weight:600; color:var(--muted); margin-top:8px; }
   .prize-big{
-    font-size:clamp(52px,15vw,76px); font-weight:800; line-height:1.3;
+    font-family:Georgia, "Times New Roman", "Noto Sans Myanmar", serif;
+    font-size:clamp(52px,15vw,76px); font-weight:700; line-height:1.3;
     color:var(--gold-soft);
-    text-shadow:0 4px 26px rgba(232,184,75,.35);
   }
   .prize-amount{
     font-family:"DM Serif Display", Georgia, serif;
@@ -125,12 +148,13 @@
   }
   .cd{
     flex:1; max-width:118px;
-    background:rgba(23,15,40,.55);
-    border:1px solid rgba(232,184,75,.22);
+    background:rgba(4,26,20,.55);
+    border:1px solid rgba(201,164,92,.22);
     border-radius:16px; padding:12px 4px 10px;
   }
   .cd .num{
-    font-size:clamp(28px,8vw,38px); font-weight:800; line-height:1.25;
+    font-family:Georgia, "Times New Roman", serif; color:var(--gold-soft);
+    font-size:clamp(28px,8vw,38px); font-weight:700; line-height:1.25;
     font-variant-numeric:tabular-nums;
   }
   .cd .unit{ font-size:17px; color:var(--muted); line-height:1.5; }
@@ -146,26 +170,23 @@
     display:flex; align-items:center; justify-content:center;
     font-size:clamp(19px,5.6vw,27px); font-weight:800;
     font-variant-numeric:tabular-nums;
-    color:#33241a;
-    background:radial-gradient(circle at 32% 28%, #ffffff 0%, #fdf3dc 42%, #ecd9ae 78%, #d9bd7f 100%);
-    box-shadow:
-      inset 0 -6px 12px rgba(146,104,32,.35),
-      inset 0 4px 8px rgba(255,255,255,.9),
-      0 8px 18px rgba(0,0,0,.4);
+    color:#0a352a;
+    background:#f3e9d2;
+    border:1.5px solid var(--gold);
+    box-shadow:0 4px 12px rgba(0,0,0,.28);
   }
   .balls.small .ball{ flex-basis:56px; width:56px; font-size:clamp(16px,4.8vw,22px); }
   .ball.gold{
     color:var(--ink);
-    background:radial-gradient(circle at 32% 28%, #fff3cf 0%, #f5d78a 40%, #e8b84b 75%, #c08f27 100%);
-    box-shadow:
-      inset 0 -6px 12px rgba(122,82,10,.45),
-      inset 0 4px 8px rgba(255,255,255,.85),
-      0 8px 20px rgba(232,184,75,.35);
+    background:linear-gradient(180deg,#e6c87a,#c9a45c);
+    border-color:#e6c87a;
+    box-shadow:0 4px 14px rgba(0,0,0,.3);
   }
   .ball.dim{
-    color:#8d7fb3;
-    background:radial-gradient(circle at 32% 28%, #4a3a6e 0%, #3a2c5c 55%, #2c2149 100%);
-    box-shadow:inset 0 -5px 10px rgba(0,0,0,.45), inset 0 3px 6px rgba(255,255,255,.14), 0 6px 14px rgba(0,0,0,.35);
+    color:var(--muted);
+    background:#0a352a;
+    border-color:rgba(201,164,92,.3);
+    box-shadow:0 4px 12px rgba(0,0,0,.28);
   }
   .ball .love{
     position:absolute; top:-11px; right:-11px; z-index:2;
@@ -174,7 +195,7 @@
   }
   .ball .repeat{
     position:absolute; left:50%; bottom:-10px; transform:translateX(-50%); z-index:2;
-    background:#fff6e3; color:#7a520a;
+    background:#f3e9d2; color:#0a352a;
     border:2px solid var(--gold); border-radius:999px;
     padding:1px 8px 2px;
     font-size:14px; font-weight:800; line-height:1.35; white-space:nowrap;
@@ -195,11 +216,11 @@
     min-height:92px; padding:20px 64px; margin-bottom:20px;
     font-family:inherit; color:var(--cream); text-align:center; cursor:pointer;
     background:linear-gradient(180deg, var(--card2), var(--card));
-    border:2px solid rgba(232,184,75,.65); border-radius:26px;
-    box-shadow:0 18px 40px rgba(0,0,0,.35);
+    border:2px solid rgba(201,164,92,.65); border-radius:20px;
+    box-shadow:0 10px 28px rgba(0,0,0,.28);
     -webkit-tap-highlight-color:transparent;
   }
-  .history-button:active{ background:linear-gradient(180deg, #3e2c63, var(--card2)); }
+  .history-button:active{ background:linear-gradient(180deg, #14503e, var(--card2)); }
   .history-button:focus-visible, .back-button:focus-visible{
     outline:3px solid var(--gold-soft); outline-offset:3px;
   }
@@ -210,9 +231,9 @@
     position:absolute; right:18px; top:50%; transform:translateY(-50%);
     width:44px; height:44px; border-radius:50%;
     display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(180deg,#f5d78a,#e8b84b); color:#3a2703;
+    background:transparent; border:1.5px solid var(--gold); color:var(--gold-soft);
     font-size:24px; font-weight:800; line-height:1;
-    box-shadow:0 6px 16px rgba(232,184,75,.35);
+    
   }
 
   /* ---------- past results screen ---------- */
@@ -220,9 +241,9 @@
     position:sticky; top:12px; z-index:5;
     display:block; width:100%; min-height:84px;
     padding:16px 64px; margin-bottom:22px;
-    font-family:inherit; color:#3a2703; text-align:center; cursor:pointer;
-    background:linear-gradient(180deg,#f5d78a,#e8b84b);
-    border:none; border-radius:26px;
+    font-family:inherit; color:#0a2e23; text-align:center; cursor:pointer;
+    background:linear-gradient(180deg,#e6c87a,#c9a45c);
+    border:none; border-radius:20px;
     box-shadow:0 14px 34px rgba(0,0,0,.4);
     -webkit-tap-highlight-color:transparent;
   }
@@ -235,6 +256,7 @@
   }
   .history-head{ text-align:center; padding:2px 0 24px; }
   .history-head h2{
+    font-family:Georgia, "Times New Roman", "Noto Sans Myanmar", serif;
     margin:0; font-size:clamp(28px,7.6vw,36px); font-weight:800; line-height:1.45;
   }
   .history-head h2:focus{ outline:none; }
@@ -280,10 +302,10 @@
   /* ---------- win banner (shown only on a prize) ---------- */
   .win-banner{
     display:none; text-align:center;
-    background:linear-gradient(180deg,#f5d78a,#e8b84b);
-    color:#3a2703; border-radius:26px;
+    background:linear-gradient(180deg,#e6c87a,#c9a45c);
+    color:#0a2e23; border-radius:20px;
     padding:26px 22px; margin-bottom:20px;
-    box-shadow:0 18px 44px rgba(232,184,75,.35);
+    box-shadow:0 10px 28px rgba(0,0,0,.28);
   }
   .win-banner.show{ display:block; }
   .win-banner .win-my{ font-size:clamp(28px,8vw,38px); font-weight:800; line-height:1.45; }
@@ -309,32 +331,33 @@
     padding:18px 40px; margin-bottom:20px;
     font-family:inherit; color:var(--cream); text-align:center; cursor:pointer;
     background:linear-gradient(180deg, var(--card2), var(--card));
-    border:2px solid rgba(232,184,75,.65); border-radius:26px;
-    box-shadow:0 18px 40px rgba(0,0,0,.35);
+    border:2px solid rgba(201,164,92,.65); border-radius:20px;
+    box-shadow:0 10px 28px rgba(0,0,0,.28);
     -webkit-tap-highlight-color:transparent;
   }
-  .show-more-button:active{ background:linear-gradient(180deg, #3e2c63, var(--card2)); }
+  .show-more-button:active{ background:linear-gradient(180deg, #14503e, var(--card2)); }
   .show-more-button:focus-visible{ outline:3px solid var(--gold-soft); outline-offset:3px; }
   .show-more-button .my{ display:block; font-size:clamp(22px,6vw,27px); font-weight:800; line-height:1.5; }
 
   /* ---------- buy tickets ---------- */
   .buy-home-button{
-    background:linear-gradient(180deg,#f5d78a,#e8b84b); color:#3a2703;
-    border-color:rgba(245,215,138,.9);
+    background:transparent; color:var(--gold-soft);
+    border:1.5px solid var(--gold);
+    box-shadow:none;
   }
-  .buy-home-button:active{ background:linear-gradient(180deg,#eec25e,#d9a832); }
-  .buy-home-button .arrow{ background:#2e2149; color:var(--gold-soft); box-shadow:0 6px 16px rgba(0,0,0,.35); }
+  .buy-home-button:active{ background:rgba(201,164,92,.14); }
+  .buy-home-button .arrow{ background:transparent; border:1.5px solid var(--gold); color:var(--gold-soft); box-shadow:none; }
   .buy-head{ text-align:center; padding:2px 0 24px; }
-  .buy-head h2{ margin:0; font-size:clamp(28px,7.6vw,36px); font-weight:800; line-height:1.45; }
+  .buy-head h2{ font-family:Georgia, "Times New Roman", "Noto Sans Myanmar", serif; margin:0; font-size:clamp(28px,7.6vw,36px); font-weight:800; line-height:1.45; }
   .buy-head h2:focus{ outline:none; }
   #favCards{ display:flex; gap:14px; align-items:stretch; }
   .fav-card{
     display:block; flex:1 1 0; min-width:0; text-align:center; cursor:pointer;
     font-family:inherit; color:var(--cream);
     background:linear-gradient(180deg, var(--card2), var(--card));
-    border:2px solid var(--line); border-radius:26px;
+    border:2px solid var(--line); border-radius:20px;
     padding:20px 10px 18px; margin-bottom:20px;
-    box-shadow:0 18px 40px rgba(0,0,0,.35);
+    box-shadow:0 10px 28px rgba(0,0,0,.28);
     -webkit-tap-highlight-color:transparent;
   }
   .fav-card .set-name{ display:block; font-size:21px; font-weight:700; line-height:1.55; }
@@ -346,7 +369,7 @@
   }
   .fav-card[aria-pressed="true"]{
     border-color:var(--gold);
-    background:linear-gradient(180deg, #43306a, #38275c);
+    background:linear-gradient(180deg, #14503e, #0f4234);
   }
   .fav-card[aria-pressed="true"] .fav-state{ color:var(--gold-soft); }
   .buy-card{ text-align:center; padding-left:14px; padding-right:14px; }
@@ -355,12 +378,12 @@
     flex:1; min-height:72px; padding:12px 8px; cursor:pointer;
     font-family:inherit; color:var(--cream);
     font-size:21px; font-weight:800; line-height:1.5;
-    background:rgba(23,15,40,.55);
-    border:2px solid rgba(232,184,75,.35); border-radius:18px;
+    background:rgba(4,26,20,.55);
+    border:2px solid rgba(201,164,92,.35); border-radius:18px;
     -webkit-tap-highlight-color:transparent;
   }
   .system-toggle button[aria-pressed="true"]{
-    background:linear-gradient(180deg,#f5d78a,#e8b84b); color:#3a2703;
+    background:linear-gradient(180deg,#e6c87a,#c9a45c); color:#0a2e23;
     border-color:var(--gold-soft);
   }
   .quick-row{ display:flex; gap:12px; margin-top:12px; }
@@ -371,13 +394,13 @@
   }
   .quick-pick-button{
     flex:2; font-size:21px; color:var(--cream);
-    background:linear-gradient(180deg, #43306a, #38275c);
-    border:2px solid rgba(232,184,75,.65);
+    background:linear-gradient(180deg, #14503e, #0f4234);
+    border:2px solid rgba(201,164,92,.65);
   }
   .clear-pick-button{
     flex:1; font-size:19px; color:var(--muted);
-    background:rgba(23,15,40,.55);
-    border:2px solid rgba(232,184,75,.35);
+    background:rgba(4,26,20,.55);
+    border:2px solid rgba(201,164,92,.35);
   }
   .pick-counter{
     margin-top:20px; font-size:22px; font-weight:800; line-height:1.6;
@@ -390,17 +413,17 @@
   .pad-ball{
     position:relative; min-height:44px; padding:4px 1px; cursor:pointer;
     font-family:inherit; font-size:18px; font-weight:800;
-    font-variant-numeric:tabular-nums; color:#8d7fb3;
-    background:radial-gradient(circle at 32% 28%, #4a3a6e 0%, #3a2c5c 55%, #2c2149 100%);
-    border:2px solid rgba(232,184,75,.18); border-radius:50%;
+    font-variant-numeric:tabular-nums; color:var(--muted);
+    background:#0a352a;
+    border:1.5px solid rgba(201,164,92,.3); border-radius:50%;
     aspect-ratio:1;
-    box-shadow:inset 0 -5px 10px rgba(0,0,0,.45), 0 6px 14px rgba(0,0,0,.35);
+    box-shadow:0 3px 10px rgba(0,0,0,.25);
     -webkit-tap-highlight-color:transparent;
   }
   .pad-ball[aria-pressed="true"]{
-    color:var(--ink); border-color:var(--gold-soft);
-    background:radial-gradient(circle at 32% 28%, #fff3cf 0%, #f5d78a 40%, #e8b84b 75%, #c08f27 100%);
-    box-shadow:inset 0 -6px 12px rgba(122,82,10,.45), 0 8px 20px rgba(232,184,75,.35);
+    color:var(--ink); border-color:#e6c87a;
+    background:linear-gradient(180deg,#e6c87a,#c9a45c);
+    box-shadow:0 4px 14px rgba(0,0,0,.3);
   }
   .pad-ball .love{
     position:absolute; top:-9px; right:-7px; z-index:2;
@@ -414,14 +437,14 @@
     font-size:clamp(22px,6vw,27px); font-weight:800; line-height:1.5;
     color:var(--cream);
     background:linear-gradient(180deg, var(--card2), var(--card));
-    border:2px solid rgba(232,184,75,.65); border-radius:26px;
-    box-shadow:0 18px 40px rgba(0,0,0,.35);
+    border:2px solid rgba(201,164,92,.65); border-radius:20px;
+    box-shadow:0 10px 28px rgba(0,0,0,.28);
     -webkit-tap-highlight-color:transparent;
   }
   .send-button{
-    background:linear-gradient(180deg,#f5d78a,#e8b84b); color:#3a2703;
-    border-color:rgba(245,215,138,.9);
-    box-shadow:0 18px 44px rgba(232,184,75,.3);
+    background:linear-gradient(180deg,#e6c87a,#c9a45c); color:#0a2e23;
+    border-color:rgba(230,200,122,.9);
+    box-shadow:0 10px 28px rgba(0,0,0,.28);
   }
   .add-button:disabled, .send-button:disabled{
     opacity:.4; cursor:default; box-shadow:none;
@@ -440,8 +463,8 @@
     position:absolute; top:14px; right:0;
     width:48px; height:48px; border-radius:50%; cursor:pointer;
     font-family:inherit; font-size:22px; font-weight:800; line-height:1;
-    color:var(--cream); background:rgba(23,15,40,.6);
-    border:2px solid rgba(232,184,75,.45);
+    color:var(--cream); background:rgba(4,26,20,.6);
+    border:2px solid rgba(201,164,92,.45);
     -webkit-tap-highlight-color:transparent;
   }
   .order-total{
@@ -461,8 +484,9 @@
   <div id="homeView">
 
   <header class="title">
-    <div class="ornament" aria-hidden="true">✦ ✦ ✦</div>
+    <div class="crest"><img src="assets/icon-512.png" alt="" width="124" height="124"></div>
     <h1>မူမား <span class="toto">TOTO</span></h1>
+    <div class="title-rule" aria-hidden="true">✦</div>
   </header>
 
   <!-- Win banner: appears here only when a set matches 3 or more numbers -->
