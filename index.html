@@ -396,7 +396,7 @@
   }
   .buy-ticket-notch.left{ left:-11px; }
   .buy-ticket-notch.right{ right:-11px; }
-  .buy-ticket.mid{ width:86%; margin-left:auto; margin-right:auto; }
+  .buy-ticket.mid{ width:58%; min-width:250px; margin-left:auto; margin-right:auto; }
   .buy-ticket.small .buy-ticket-body{ padding:16px 10px 16px 22px; }
   .buy-ticket.small .buy-ticket-eyebrow{ font-size:12px; }
   .buy-ticket.small .my{ font-size:clamp(22px,6vw,26px); margin-top:3px; }
@@ -406,29 +406,44 @@
   .buy-head{ text-align:center; padding:2px 0 24px; }
   .buy-head h2{ font-family:Georgia, "Times New Roman", "Noto Sans Myanmar", serif; margin:0; font-size:clamp(28px,7.6vw,36px); font-weight:800; line-height:1.45; }
   .buy-head h2:focus{ outline:none; }
-  #favCards{ display:flex; gap:10px; align-items:stretch; }
+  #favCards{ display:flex; gap:10px; align-items:stretch; scroll-margin-top:calc(120px + env(safe-area-inset-top,0px)); }
   .fav-card{
     display:block; flex:1 1 0; min-width:0; text-align:center; cursor:pointer;
     font-family:inherit; color:var(--cream);
-    background:linear-gradient(180deg, var(--card2), var(--card));
-    border:2px solid var(--line); border-radius:20px;
-    padding:8px 4px 7px; margin-bottom:14px; border-radius:14px;
-    box-shadow:0 10px 28px rgba(0,0,0,.28);
+    position:relative;
+    background:linear-gradient(180deg,#f7efdb,#eadfc2);
+    border:2px solid #c9a45c; border-radius:20px;
+    color:#123528;
+    padding:8px 4px 7px; margin-bottom:18px; border-radius:14px;
+    box-shadow:0 12px 28px rgba(0,0,0,.35);
     -webkit-tap-highlight-color:transparent;
   }
-  .fav-card .set-name{ display:block; font-size:14px; font-weight:700; line-height:1.55; }
+  .fav-card .fav-badge{ position:absolute; top:-13px; right:-7px; font-size:26px; line-height:1; filter:drop-shadow(0 3px 6px rgba(0,0,0,.4)); }
+  .fav-card .set-name{ display:block; font-size:14px; font-weight:900; line-height:1.55; color:#123528; }
   .fav-card .balls{ margin-top:5px; flex-wrap:nowrap; gap:3px; }
-  .fav-card .balls.small .ball{ flex:0 1 26px; width:26px; font-size:12px; }
+  .fav-card .balls.small .ball{ flex:0 1 26px; width:26px; font-size:12px; background:#0a352a; color:#f3e9d2; border-color:#0a352a; box-shadow:none; }
+  .fav-card[aria-pressed="true"] .balls.small .ball{ background:#123528; }
   .fav-card .fav-state{
     display:block; margin-top:5px; font-size:12px; font-weight:700;
-    line-height:1.6; color:var(--muted);
+    line-height:1.6; color:#7a6a45;
   }
   .fav-card[aria-pressed="true"]{
-    border-color:var(--gold);
-    background:linear-gradient(180deg, #14503e, #0f4234);
+    border:3px solid #f0d48c;
+    background:linear-gradient(180deg,#f0d48c,#c9a45c);
+    box-shadow:0 14px 36px rgba(240,212,140,.5);
   }
-  .fav-card[aria-pressed="true"] .fav-state{ color:var(--gold-soft); }
-  .buy-card{ text-align:center; padding-left:14px; padding-right:14px; }
+  .fav-card[aria-pressed="true"] .fav-state{ color:#123528; font-weight:900; }
+  .buy-card{ scroll-margin-top:calc(120px + env(safe-area-inset-top,0px)); text-align:center; padding-left:14px; padding-right:14px; }
+  .order-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .order-head .label{ text-align:left; }
+  .back-up-button{
+    flex:0 0 auto; padding:9px 18px; cursor:pointer;
+    font-family:inherit; font-size:16px; font-weight:900; color:#123528;
+    background:linear-gradient(180deg,#f0d48c,#c9a45c); border:none; border-radius:999px;
+    box-shadow:0 8px 20px rgba(201,164,92,.35);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .back-up-button:active{ filter:brightness(.96); }
   .system-toggle{ display:flex; gap:12px; margin-top:20px; }
   .system-toggle button{
     flex:1; min-height:72px; padding:12px 8px; cursor:pointer;
@@ -689,6 +704,8 @@
 
     <div class="next-draw-banner" id="nextDrawBanner" hidden>ဒီအမှာစာသည် နောက်မဲအတွက် ဖြစ်ပါသည်</div>
 
+    <div id="favCards"></div>
+
     <section class="card buy-card" aria-label="ကိုယ်တိုင်ရွေးရန်">
       <div class="label">ကိုယ်တိုင်ရွေးရန်</div>
 
@@ -706,14 +723,15 @@
       <div class="number-pad" id="numberPad"></div>
 
       <button type="button" class="add-button" id="addCustom" disabled>
-        ဝယ်ဖို့အတည်ပြုရန်
+        ရွေးရန်
       </button>
     </section>
 
-    <div id="favCards"></div>
-
     <section class="card buy-card" aria-label="ရွေးထားသောလက်မှတ်များ">
-      <div class="label">ရွေးထားသောလက်မှတ်များ</div>
+      <div class="order-head">
+        <span class="label">ရွေးထားသောလက်မှတ်များ</span>
+        <button type="button" class="back-up-button" id="backUp">⬆ ထပ်ရွေးရန်</button>
+      </div>
       <div id="orderList"></div>
       <div class="order-total" id="orderTotal"></div>
       <button type="button" class="send-button" id="sendWhatsApp" disabled>
@@ -878,7 +896,7 @@
    "additionalBall", "latestGroup1", "latestChecks", "historyList", "showMore",
    "homeView", "historyView", "openHistory", "closeHistory", "historyHeading",
    "buyView", "openBuy", "closeBuy", "buyHeading", "favCards", "pick6", "pick7",
-   "quickPick", "clearPick", "pickCounter", "numberPad", "addCustom", "orderList", "orderTotal",
+   "quickPick", "clearPick", "pickCounter", "numberPad", "addCustom", "orderList", "orderTotal", "backUp",
    "sendWhatsApp", "sendIMessage"
   ].forEach(function (id) { els[id] = document.getElementById(id); });
   var asOfEls = document.querySelectorAll(".as-of");
@@ -1171,6 +1189,7 @@
       var selected = favInOrder(index) !== -1;
       return '<button type="button" class="fav-card" data-fav="' + index +
         '" aria-pressed="' + selected + '">' +
+        '<span class="fav-badge" aria-hidden="true">⭐️</span>' +
         '<span class="set-name">' + set.my + "</span>" +
         '<span class="balls small" aria-hidden="true">' +
           ballsHtml(set.numbers, false) + "</span>" +
@@ -1183,11 +1202,18 @@
       cards[i].addEventListener("click", function () {
         var index = +this.getAttribute("data-fav");
         var at = favInOrder(index);
-        if (at !== -1) order.splice(at, 1);
+        var adding = at === -1;
+        if (!adding) order.splice(at, 1);
         else order.push({ label: HER_SETS[index].my,
                           numbers: HER_SETS[index].numbers.slice(),
                           price: 1, system7: false, favIndex: index });
         renderOrder();
+        if (adding && els.orderList) {
+          var card = els.orderList.closest(".card") || els.orderList;
+          setTimeout(function () {
+            card.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 60);
+        }
       });
     }
   }
@@ -1250,6 +1276,16 @@
     picked = [];
     renderPad();
     renderOrder();
+    if (els.orderList) {
+      var card = els.orderList.closest(".card") || els.orderList;
+      setTimeout(function () {
+        card.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+  });
+
+  if (els.backUp) els.backUp.addEventListener("click", function () {
+    if (els.favCards) els.favCards.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   function orderTotal() {
