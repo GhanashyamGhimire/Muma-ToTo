@@ -353,12 +353,14 @@
 
   /* ---------- buy tickets ---------- */
   .buy-home-button{
-    background:transparent; color:var(--gold-soft);
-    border:1.5px solid var(--gold);
-    box-shadow:none;
+    background:linear-gradient(180deg,#f0d48c,#c9a45c); color:#123528;
+    border:2px solid #f0d48c;
+    box-shadow:0 14px 34px rgba(201,164,92,.35);
+    font-weight:900;
   }
-  .buy-home-button:active{ background:rgba(201,164,92,.14); }
-  .buy-home-button .arrow{ background:transparent; border:1.5px solid var(--gold); color:var(--gold-soft); box-shadow:none; }
+  .buy-home-button .my{ font-size:clamp(26px,7vw,32px); font-weight:900; letter-spacing:.5px; }
+  .buy-home-button:active{ background:linear-gradient(180deg,#e6c87a,#b8934a); }
+  .buy-home-button .arrow{ background:#123528; border:2px solid #123528; color:#f0d48c; box-shadow:none; }
   .buy-head{ text-align:center; padding:2px 0 24px; }
   .buy-head h2{ font-family:Georgia, "Times New Roman", "Noto Sans Myanmar", serif; margin:0; font-size:clamp(28px,7.6vw,36px); font-weight:800; line-height:1.45; }
   .buy-head h2:focus{ outline:none; }
@@ -553,7 +555,7 @@
 
   <button type="button" class="history-button" id="openHistory"
           aria-controls="historyView" aria-expanded="false">
-    <span class="my">အရင်ထွက်ခဲ့သောရလဒ်များ</span>
+    <span class="my">လွန်ခဲ့သောရက်များမှ ရလဒ်များ</span>
     <span class="arrow" aria-hidden="true">→</span>
   </button>
 
@@ -561,14 +563,14 @@
 
   </div>
 
-  <section id="historyView" hidden aria-label="အရင်ထွက်ခဲ့သောရလဒ်များ">
+  <section id="historyView" hidden aria-label="လွန်ခဲ့သောရက်များမှ ရလဒ်များ">
     <button type="button" class="back-button" id="closeHistory">
       <span class="arrow" aria-hidden="true">←</span>
       <span class="my">ပြန်သွားရန်</span>
     </button>
 
     <div class="history-head">
-      <h2 id="historyHeading" tabindex="-1">အရင်ထွက်ခဲ့သောရလဒ်များ</h2>
+      <h2 id="historyHeading" tabindex="-1">လွန်ခဲ့သောရက်များမှ ရလဒ်များ</h2>
     </div>
 
     <div id="historyList"></div>
@@ -639,8 +641,8 @@
   var FEED_URL = "https://script.google.com/macros/s/AKfycbxM96k415cpdn7Mjx6w9yrQqno1DvTko3YKCQwVn1W9P9bTobziGt2UrdXG04e3DmSS/exec";
 
   var HER_SETS = [
-    { my: "မွေးဂဏန်း", numbers: [3, 7, 9, 10, 26, 31] },
-    { my: "ကံစမ်းချင်တယ်", numbers: [10, 15, 23, 29, 34, 46] }
+    { my: "ထိုးမြဲမိသားစုမွေးဂဏန်း", numbers: [3, 7, 9, 10, 26, 31] },
+    { my: "ထိုးမြဲကံစမ်းအတွဲ", numbers: [10, 15, 23, 29, 34, 46] }
   ];
   var FAVOURITES = [];
   HER_SETS.forEach(function (set) {
