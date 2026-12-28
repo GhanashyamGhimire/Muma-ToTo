@@ -143,9 +143,21 @@
     margin-top:2px;
   }
 
-  .countdown{
-    display:flex; justify-content:center; gap:10px; margin-top:26px;
+  [hidden]{ display:none !important; }
+  .cutoff-line{
+    margin-top:24px; font-size:20px; line-height:1.65; color:var(--muted);
   }
+  .cutoff-line strong{ color:var(--gold-soft); font-weight:800; }
+  .countdown{
+    display:flex; justify-content:center; gap:10px; margin-top:14px;
+  }
+  .sales-closed, .next-draw-banner{
+    margin-top:24px; padding:18px 20px; text-align:center;
+    font-size:22px; font-weight:800; line-height:1.65; color:var(--gold-soft);
+    background:rgba(4,26,20,.55);
+    border:1px solid var(--line); border-radius:16px;
+  }
+  .next-draw-banner{ margin-top:0; margin-bottom:20px; }
   .cd{
     flex:1; max-width:118px;
     background:rgba(4,26,20,.55);
@@ -505,12 +517,16 @@
     <div class="prize-big" id="prizeBig"></div>
     <div class="prize-amount" id="prizeAmount"></div>
 
-    <div class="countdown" id="countdown" aria-label="မဲထွက်ရန် ကျန်အချိန်">
+    <div class="cutoff-line" id="cutoffLine"></div>
+
+    <div class="countdown" id="countdown" aria-label="ဝယ်ရန် နောက်ဆုံးအချိန်အထိ ကျန်အချိန်">
       <div class="cd"><div class="num" id="cdDays">–</div><div class="unit">ရက်</div></div>
       <div class="cd"><div class="num" id="cdHours">–</div><div class="unit">နာရီ</div></div>
       <div class="cd"><div class="num" id="cdMins">–</div><div class="unit">မိနစ်</div></div>
       <div class="cd"><div class="num" id="cdSecs">–</div><div class="unit">စက္ကန့်</div></div>
     </div>
+
+    <div class="sales-closed" id="salesClosed" hidden>ဒီမဲအတွက် ရောင်းချမှု ပိတ်သွားပါပြီ</div>
   </section>
 
   <button type="button" class="history-button buy-home-button" id="openBuy"
@@ -573,6 +589,8 @@
     <div class="buy-head">
       <h2 id="buyHeading" tabindex="-1">ထီလက်မှတ်ဝယ်ရန်</h2>
     </div>
+
+    <div class="next-draw-banner" id="nextDrawBanner" hidden>ဒီအမှာစာသည် နောက်မဲအတွက် ဖြစ်ပါသည်</div>
 
     <section class="card buy-card" aria-label="ကိုယ်တိုင်ရွေးရန်">
       <div class="label">ကိုယ်တိုင်ရွေးရန်</div>
@@ -755,6 +773,7 @@
 
   var els = {};
   ["winBanner", "winDetail", "drawName", "drawWhen", "prizeBig", "prizeAmount",
+   "countdown", "cutoffLine", "salesClosed", "nextDrawBanner",
    "cdDays", "cdHours", "cdMins", "cdSecs", "resultDate", "winningBalls",
    "additionalBall", "latestGroup1", "latestChecks", "historyList", "showMore",
    "homeView", "historyView", "openHistory", "closeHistory", "historyHeading",
@@ -763,10 +782,23 @@
   ].forEach(function (id) { els[id] = document.getElementById(id); });
   var asOfEls = document.querySelectorAll(".as-of");
 
-  var countdownTarget = null;
+  /* Singapore Pools sales close 30 minutes before the draw
+     (6pm for 6:30pm draws, 9pm for 9:30pm cascade/special draws).
+     The countdown runs to that cutoff; after it, orders belong to
+     the next draw. */
+  var cutoffEpoch = null;
+  function salesClosed() {
+    return cutoffEpoch != null && Date.now() >= cutoffEpoch;
+  }
   function tick() {
-    if (countdownTarget == null) return;
-    var diff = Math.max(0, countdownTarget - Date.now());
+    if (cutoffEpoch == null) return;
+    var closed = salesClosed();
+    els.countdown.hidden = closed;
+    els.cutoffLine.hidden = closed;
+    els.salesClosed.hidden = !closed;
+    els.nextDrawBanner.hidden = !closed;
+    if (closed) return;
+    var diff = Math.max(0, cutoffEpoch - Date.now());
     var totalSecs = Math.floor(diff / 1000);
     els.cdDays.textContent = myNum(Math.floor(totalSecs / 86400));
     els.cdHours.textContent = myNum(pad(Math.floor((totalSecs % 86400) / 3600)));
@@ -843,7 +875,16 @@
     if (when) {
       els.drawWhen.textContent =
         dateMy(when.date) + " · " + timeMy(when.hour, when.minute);
-      countdownTarget = when.epoch;
+      cutoffEpoch = when.epoch - 30 * 60000;
+      var cutoffSgt = new Date(cutoffEpoch + 8 * 3600000);
+      els.cutoffLine.innerHTML = "ဝယ်ရန် နောက်ဆုံးအချိန် <strong>" +
+        timeMy(cutoffSgt.getUTCHours(), cutoffSgt.getUTCMinutes()) + "</strong>";
+    } else {
+      cutoffEpoch = null;
+      els.cutoffLine.hidden = true;
+      els.countdown.hidden = true;
+      els.salesClosed.hidden = true;
+      els.nextDrawBanner.hidden = true;
     }
     var estimate = +nd.group1_estimate || 0;
     els.prizeBig.textContent = estimate ? prizeBigMy(estimate) : "";
@@ -1145,7 +1186,8 @@
     var drawLabel = els.drawName.textContent.trim();
     var drawWhen = els.drawWhen.textContent.trim();
     var drawLine = [drawLabel, drawWhen].filter(Boolean).join(" · ");
-    if (drawLine) lines.push(drawLine);
+    if (salesClosed()) lines.push("နောက်မဲအတွက်");
+    else if (drawLine) lines.push(drawLine);
     order.forEach(function (ticket, index) {
       lines.push(myNum(index + 1) + "။ " + ticket.label +
         (ticket.system7 ? " (စနစ် ၇)" : "") + ": " +
@@ -1166,6 +1208,7 @@
 
   /* Home <-> buy tickets navigation */
   els.openBuy.addEventListener("click", function () {
+    tick();
     els.homeView.hidden = true;
     els.buyView.hidden = false;
     els.openBuy.setAttribute("aria-expanded", "true");
