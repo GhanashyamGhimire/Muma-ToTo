@@ -561,8 +561,8 @@
 
   var allDraws = [];
   var repeatCounts = {};
-  var shownCount = 20;
-  var PAGE_SIZE = 20;
+  var shownCount = 5;
+  var PAGE_SIZE = 5;
 
   function historyEntryHtml(draw) {
     var p = parseDateOnly(draw.date);
@@ -727,7 +727,7 @@
     draws.sort(function (a, b) {
       return (+b.draw || 0) - (+a.draw || 0) || (a.date < b.date ? 1 : -1);
     });
-    draws = draws.slice(0, 300);
+    draws = draws.slice(0, 2000);
 
     var nd = feed.nextDraw || {};
     var nextOk = parseDrawDateTime(nd.datetime_sgt) && +nd.group1_estimate > 0;
