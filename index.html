@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-title" content="Muma TOTO">
 <title>Muma's TOTO</title>
 <meta name="theme-color" content="#1d1430">
-<meta name="description" content="Muma's TOTO — next draw, latest result and past results.">
+<meta name="description" content="မူမား TOTO">
 <meta property="og:title" content="Muma's TOTO">
-<meta property="og:description" content="မူမား TOTO — next draw, latest result and past results.">
+<meta property="og:description" content="မူမား TOTO">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ghanashyamghimire.github.io/Muma-ToTo/">
 <meta property="og:image" content="https://ghanashyamghimire.github.io/Muma-ToTo/assets/banner.jpg">
@@ -23,7 +23,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Muma's TOTO">
-<meta name="twitter:description" content="မူမား TOTO — next draw, latest result and past results.">
+<meta name="twitter:description" content="မူမား TOTO">
 <meta name="twitter:image" content="https://ghanashyamghimire.github.io/Muma-ToTo/assets/banner.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,10 +81,6 @@
     font-family:"DM Serif Display", Georgia, serif; font-weight:400;
     color:var(--gold-soft); letter-spacing:.04em;
   }
-  .title .en{
-    margin-top:4px; font-size:14px; letter-spacing:.28em; text-indent:.28em;
-    text-transform:uppercase; color:var(--faint);
-  }
 
   /* ---------- cards ---------- */
   .card{
@@ -96,20 +92,14 @@
     box-shadow:0 18px 40px rgba(0,0,0,.35);
   }
   .label{
-    text-align:center; font-size:19px; font-weight:700; color:var(--gold-soft);
+    text-align:center; font-size:23px; font-weight:700; color:var(--gold-soft);
     line-height:1.5;
-  }
-  .label .en, .en-sub{
-    display:block; font-size:12.5px; font-weight:500; letter-spacing:.22em;
-    text-indent:.22em; text-transform:uppercase; color:var(--faint); margin-top:2px;
   }
 
   /* ---------- next draw ---------- */
   .next{ text-align:center; border-color:rgba(232,184,75,.5); }
   .draw-name{ font-size:clamp(26px,7vw,34px); font-weight:800; line-height:1.45; margin-top:10px; }
-  .draw-name .en-sub{ letter-spacing:.18em; }
-  .draw-when{ margin-top:12px; font-size:19px; line-height:1.65; color:var(--cream); }
-  .draw-when .en{ display:block; font-size:14.5px; color:var(--muted); }
+  .draw-when{ margin-top:12px; font-size:21px; line-height:1.65; color:var(--cream); }
   .prize-rule{
     display:flex; align-items:center; gap:14px; margin:22px 6px 4px;
     color:var(--gold); font-size:13px;
@@ -118,8 +108,7 @@
     content:""; flex:1; height:1px;
     background:linear-gradient(90deg, transparent, var(--line), transparent);
   }
-  .prize-label{ font-size:18px; font-weight:600; color:var(--muted); margin-top:8px; }
-  .prize-label .en{ font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--faint); margin-left:8px; }
+  .prize-label{ font-size:20px; font-weight:600; color:var(--muted); margin-top:8px; }
   .prize-big{
     font-size:clamp(52px,15vw,76px); font-weight:800; line-height:1.3;
     color:var(--gold-soft);
@@ -144,11 +133,7 @@
     font-size:clamp(28px,8vw,38px); font-weight:800; line-height:1.25;
     font-variant-numeric:tabular-nums;
   }
-  .cd .unit{ font-size:15px; color:var(--muted); line-height:1.5; }
-  .cd .unit .en{
-    display:block; font-size:10.5px; letter-spacing:.2em; text-indent:.2em;
-    text-transform:uppercase; color:var(--faint);
-  }
+  .cd .unit{ font-size:17px; color:var(--muted); line-height:1.5; }
 
   /* ---------- balls ---------- */
   .balls{
@@ -221,10 +206,6 @@
   .history-button .my{
     display:block; font-size:clamp(23px,6.4vw,29px); font-weight:800; line-height:1.5;
   }
-  .history-button .en{
-    display:block; font-size:13px; font-weight:600; letter-spacing:.2em;
-    text-indent:.2em; text-transform:uppercase; color:var(--gold-soft); margin-top:3px;
-  }
   .history-button .arrow{
     position:absolute; right:18px; top:50%; transform:translateY(-50%);
     width:44px; height:44px; border-radius:50%;
@@ -248,10 +229,6 @@
   .back-button .my{
     display:block; font-size:clamp(24px,6.6vw,30px); font-weight:800; line-height:1.45;
   }
-  .back-button .en{
-    display:block; font-size:12.5px; font-weight:700; letter-spacing:.22em;
-    text-indent:.22em; text-transform:uppercase; margin-top:2px;
-  }
   .back-button .arrow{
     position:absolute; left:20px; top:50%; transform:translateY(-50%);
     font-size:30px; font-weight:800; line-height:1;
@@ -261,42 +238,28 @@
     margin:0; font-size:clamp(28px,7.6vw,36px); font-weight:800; line-height:1.45;
   }
   .history-head h2:focus{ outline:none; }
-  .history-head .en{
-    display:block; font-size:13px; font-weight:500; letter-spacing:.24em;
-    text-indent:.24em; text-transform:uppercase; color:var(--faint); margin-top:4px;
-  }
   .history-entry{ text-align:center; }
-  .history-date{ font-size:21px; font-weight:700; line-height:1.6; }
-  .history-date .en{
-    display:block; font-size:14px; font-weight:500; color:var(--muted); margin-top:1px;
-  }
+  .history-date{ font-size:23px; font-weight:700; line-height:1.6; }
+  .history-date .draw-no{ display:block; font-size:15px; font-weight:500; color:var(--muted); margin-top:1px; }
   .history-entry .balls{ margin-top:22px; margin-bottom:8px; }
   .history-entry .ball{ flex-basis:50px; width:50px; font-size:20px; }
   .history-additional{
     display:flex; align-items:center; justify-content:center; gap:14px;
-    margin-top:22px; font-size:16.5px; color:var(--muted);
-  }
-  .history-additional .en{
-    font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint);
-    margin-left:8px;
+    margin-top:22px; font-size:18px; color:var(--muted);
   }
   .history-additional .ball{ flex:0 0 46px; width:46px; font-size:19px; }
   .history-entry .group1{ margin-top:20px; padding-top:16px; }
   .history-matches{
     margin-top:20px; border-top:1px solid var(--line); padding-top:14px;
   }
-  .match-line{ margin:10px 0; font-size:18.5px; line-height:1.6; }
+  .match-line{ margin:10px 0; font-size:20px; line-height:1.6; }
   .match-line .set-label{ font-weight:700; }
   .match-line .count-num{ color:var(--gold-soft); font-size:22px; font-weight:800; }
-  .match-line .en{ display:block; font-size:13.5px; color:var(--muted); }
 
   /* ---------- latest result ---------- */
-  .result-date{ text-align:center; margin-top:10px; font-size:19px; line-height:1.65; }
-  .result-date .en{ display:block; font-size:14.5px; color:var(--muted); }
-  .winning-label{ text-align:center; margin-top:22px; font-size:17px; font-weight:600; color:var(--muted); }
-  .winning-label .en{ font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--faint); margin-left:8px; }
-  .additional{ text-align:center; margin-top:14px; font-size:16.5px; color:var(--muted); }
-  .additional .en{ font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); margin-left:8px; }
+  .result-date{ text-align:center; margin-top:10px; font-size:21px; line-height:1.65; }
+  .winning-label{ text-align:center; margin-top:22px; font-size:19px; font-weight:600; color:var(--muted); }
+  .additional{ text-align:center; margin-top:14px; font-size:18px; color:var(--muted); }
   .additional .balls{ margin-top:10px; }
   .group1{
     text-align:center; margin:24px auto 0; max-width:460px;
@@ -304,18 +267,15 @@
     font-size:18px; line-height:1.7;
   }
   .group1 strong{ color:var(--gold-soft); font-size:20px; }
-  .group1 .en{ display:block; font-size:14px; color:var(--muted); }
 
   .check{ margin-top:26px; border-top:1px solid var(--line); padding-top:22px; }
   .check + .check{ margin-top:24px; }
-  .check .set-name{ text-align:center; font-size:21px; font-weight:700; line-height:1.55; }
-  .check .set-name .en-sub{ margin-top:0; }
+  .check .set-name{ text-align:center; font-size:24px; font-weight:700; line-height:1.55; }
   .match-count{
     text-align:center; margin-top:16px;
-    font-size:19px; font-weight:700; line-height:1.6;
+    font-size:21px; font-weight:700; line-height:1.6;
   }
   .match-count .count-num{ color:var(--gold-soft); font-size:23px; }
-  .match-count .en{ display:block; font-size:13.5px; font-weight:500; color:var(--muted); letter-spacing:.06em; }
 
   /* ---------- win banner (shown only on a prize) ---------- */
   .win-banner{
@@ -327,14 +287,12 @@
   }
   .win-banner.show{ display:block; }
   .win-banner .win-my{ font-size:clamp(28px,8vw,38px); font-weight:800; line-height:1.45; }
-  .win-banner .win-en{ font-size:15px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; margin-top:4px; }
   .win-banner .win-detail{ font-size:18px; font-weight:600; margin-top:10px; line-height:1.65; }
 
   footer{
     text-align:center; padding:8px 0 6px;
-    font-size:15px; color:var(--faint); line-height:1.7;
+    font-size:16px; color:var(--faint); line-height:1.7;
   }
-  footer .en{ display:block; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; }
 
   @media (min-width:640px){
     main{ padding-top:48px; }
@@ -358,10 +316,6 @@
   .show-more-button:active{ background:linear-gradient(180deg, #3e2c63, var(--card2)); }
   .show-more-button:focus-visible{ outline:3px solid var(--gold-soft); outline-offset:3px; }
   .show-more-button .my{ display:block; font-size:clamp(22px,6vw,27px); font-weight:800; line-height:1.5; }
-  .show-more-button .en{
-    display:block; font-size:12.5px; font-weight:600; letter-spacing:.2em;
-    text-indent:.2em; text-transform:uppercase; color:var(--gold-soft); margin-top:3px;
-  }
 </style>
 <body>
 <main>
@@ -370,43 +324,41 @@
   <header class="title">
     <div class="ornament" aria-hidden="true">✦ ✦ ✦</div>
     <h1>မူမား <span class="toto">TOTO</span></h1>
-    <div class="en">Muma&rsquo;s TOTO</div>
   </header>
 
   <!-- Win banner: appears here only when a set matches 3 or more numbers -->
   <section class="win-banner" id="winBanner" aria-live="polite">
     <div class="win-my">😍 ဆုပေါက်ပြီ! 😍</div>
-    <div class="win-en">You won a prize!</div>
     <div class="win-detail" id="winDetail"></div>
   </section>
 
-  <section class="card next" aria-label="Next draw">
-    <div class="label">နောက်ထွက် မဲ<span class="en">Next draw</span></div>
+  <section class="card next" aria-label="နောက်ထွက် မဲ">
+    <div class="label">နောက်ထွက် မဲ</div>
     <div class="draw-name" id="drawName"></div>
     <div class="draw-when" id="drawWhen"></div>
 
     <div class="prize-rule" aria-hidden="true">✦</div>
-    <div class="prize-label">ပထမဆု<span class="en">Group 1</span></div>
+    <div class="prize-label">ပထမဆု</div>
     <div class="prize-big" id="prizeBig"></div>
     <div class="prize-amount" id="prizeAmount"></div>
 
-    <div class="countdown" id="countdown" aria-label="Time until the draw">
-      <div class="cd"><div class="num" id="cdDays">–</div><div class="unit">ရက်<span class="en">Days</span></div></div>
-      <div class="cd"><div class="num" id="cdHours">–</div><div class="unit">နာရီ<span class="en">Hours</span></div></div>
-      <div class="cd"><div class="num" id="cdMins">–</div><div class="unit">မိနစ်<span class="en">Minutes</span></div></div>
-      <div class="cd"><div class="num" id="cdSecs">–</div><div class="unit">စက္ကန့်<span class="en">Seconds</span></div></div>
+    <div class="countdown" id="countdown" aria-label="မဲထွက်ရန် ကျန်အချိန်">
+      <div class="cd"><div class="num" id="cdDays">–</div><div class="unit">ရက်</div></div>
+      <div class="cd"><div class="num" id="cdHours">–</div><div class="unit">နာရီ</div></div>
+      <div class="cd"><div class="num" id="cdMins">–</div><div class="unit">မိနစ်</div></div>
+      <div class="cd"><div class="num" id="cdSecs">–</div><div class="unit">စက္ကန့်</div></div>
     </div>
   </section>
 
-  <section class="card" aria-label="Latest result">
-    <div class="label">နောက်ဆုံး ရလဒ်<span class="en">Latest result</span></div>
+  <section class="card" aria-label="နောက်ဆုံး ရလဒ်">
+    <div class="label">နောက်ဆုံး ရလဒ်</div>
     <div class="result-date" id="resultDate"></div>
 
-    <div class="winning-label">ပေါက်ဂဏန်းများ<span class="en">Winning numbers</span></div>
+    <div class="winning-label">ပေါက်ဂဏန်းများ</div>
     <div class="balls" id="winningBalls" role="img"></div>
 
     <div class="additional">
-      အပိုဂဏန်း<span class="en">Additional number</span>
+      အပိုဂဏန်း
       <div class="balls small" id="additionalBall" role="img"></div>
     </div>
 
@@ -417,7 +369,6 @@
   <button type="button" class="history-button" id="openHistory"
           aria-controls="historyView" aria-expanded="false">
     <span class="my">အရင်ထွက်ခဲ့သောရလဒ်များ</span>
-    <span class="en">Check past results</span>
     <span class="arrow" aria-hidden="true">→</span>
   </button>
 
@@ -425,22 +376,20 @@
 
   </div>
 
-  <section id="historyView" hidden aria-label="Past results">
+  <section id="historyView" hidden aria-label="အရင်ထွက်ခဲ့သောရလဒ်များ">
     <button type="button" class="back-button" id="closeHistory">
       <span class="arrow" aria-hidden="true">←</span>
       <span class="my">ပြန်သွားရန်</span>
-      <span class="en">Back</span>
     </button>
 
     <div class="history-head">
-      <h2 id="historyHeading" tabindex="-1">အရင်ထွက်ခဲ့သောရလဒ်များ<span class="en">Past results</span></h2>
+      <h2 id="historyHeading" tabindex="-1">အရင်ထွက်ခဲ့သောရလဒ်များ</h2>
     </div>
 
     <div id="historyList"></div>
 
     <button type="button" class="show-more-button" id="showMore" hidden>
       <span class="my">နောက်ထပ်ကြည့်ရန်</span>
-      <span class="en">Show more</span>
     </button>
 
     <footer class="as-of"></footer>
@@ -458,8 +407,8 @@
   var FEED_URL = "https://script.google.com/macros/s/AKfycbxM96k415cpdn7Mjx6w9yrQqno1DvTko3YKCQwVn1W9P9bTobziGt2UrdXG04e3DmSS/exec";
 
   var HER_SETS = [
-    { my: "မွေးဂဏန်း", en: "Birth numbers", numbers: [3, 7, 9, 10, 26, 31] },
-    { my: "ကံစမ်းချင်တယ်", en: "Try my luck", numbers: [10, 15, 23, 29, 34, 46] }
+    { my: "မွေးဂဏန်း", numbers: [3, 7, 9, 10, 26, 31] },
+    { my: "ကံစမ်းချင်တယ်", numbers: [10, 15, 23, 29, 34, 46] }
   ];
   var FAVOURITES = [];
   HER_SETS.forEach(function (set) {
@@ -471,8 +420,7 @@
   /* Baked-in snapshot, as of 28 Dec 2026. Replaced by feed data when live. */
   var SNAPSHOT = {
     nextDraw: {
-      label_my: "နှစ်သစ်ကူး မဲ",
-      label_en: "New Year Draw",
+      label_my: "နှစ်သစ်ကူးမဲ",
       datetime_sgt: "2027-01-01T21:30:00+08:00",
       group1_estimate: 5000000
     },
@@ -493,9 +441,6 @@
   var MY_WEEKDAYS = ["တနင်္ဂနွေ", "တနင်္လာ", "အင်္ဂါ", "ဗုဒ္ဓဟူး", "ကြာသပတေး", "သောကြာ", "စနေ"];
   var MY_MONTHS = ["ဇန်နဝါရီ", "ဖေဖော်ဝါရီ", "မတ်", "ဧပြီ", "မေ", "ဇွန်",
                    "ဇူလိုင်", "ဩဂုတ်", "စက်တင်ဘာ", "အောက်တိုဘာ", "နိုဝင်ဘာ", "ဒီဇင်ဘာ"];
-  var EN_WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  var EN_MONTHS = ["January", "February", "March", "April", "May", "June",
-                   "July", "August", "September", "October", "November", "December"];
 
   function myNum(n) {
     return String(n).split("").map(function (c) {
@@ -521,9 +466,6 @@
   }
   function dateMy(p) {
     return MY_WEEKDAYS[p.weekday] + "နေ့၊ " + myNum(p.d) + " " + MY_MONTHS[p.m - 1] + " " + myNum(p.y);
-  }
-  function dateEn(p) {
-    return EN_WEEKDAYS[p.weekday] + ", " + p.d + " " + EN_MONTHS[p.m - 1] + " " + p.y;
   }
 
   /* Draw datetime -> epoch ms + Singapore wall-clock parts for display.
@@ -555,10 +497,6 @@
     var h12 = hour % 12 === 0 ? 12 : hour % 12;
     return period + " " + myNum(h12) + ":" + myNum(pad(minute));
   }
-  function timeEn(hour, minute) {
-    var h12 = hour % 12 === 0 ? 12 : hour % 12;
-    return h12 + ":" + pad(minute) + (hour < 12 ? "am" : "pm");
-  }
 
   /* Group 1 estimate in Burmese: ၅ သန်း / ၂.၅ သန်း / ၈ သိန်း */
   function prizeBigMy(amount) {
@@ -586,20 +524,19 @@
   function group1Line(draw) {
     if (!draw.group1) return "";
     var status = String(draw.group1_status || "").toLowerCase();
-    var my = "", en = "";
+    var my = "";
     if (status.indexOf("not") !== -1) {
-      my = "ဘယ်သူမှ မပေါက်ပါ"; en = "not won";
+      my = "ဘယ်သူမှ မပေါက်ပါ";
     } else if (status.indexOf("won") !== -1) {
       var sharesMatch = /(\d+)/.exec(status);
       var shares = sharesMatch ? +sharesMatch[1] : 1;
-      if (shares === 1) { my = "တစ်ဦး ပေါက်သွားသည်"; en = "won by one share"; }
-      else if (shares === 2) { my = "နှစ်ဦး ပေါက်သွားသည်"; en = "won by two shares"; }
-      else { my = myNum(shares) + " ဦး ပေါက်သွားသည်"; en = "won by " + shares + " shares"; }
+      if (shares === 1) { my = "တစ်ဦး ပေါက်သွားသည်"; }
+      else if (shares === 2) { my = "နှစ်ဦး ပေါက်သွားသည်"; }
+      else { my = myNum(shares) + " ဦး ပေါက်သွားသည်"; }
     }
     var amount = money(draw.group1);
     return '<p class="group1">ပထမဆု <strong>' + amount + "</strong>" +
-      (my ? " — " + my : "") +
-      '<span class="en">Group 1 ' + amount + (en ? " — " + en : "") + "</span></p>";
+      (my ? " — " + my : "") + "</p>";
   }
 
   var els = {};
@@ -631,7 +568,7 @@
     var p = parseDateOnly(draw.date);
     var ballsLabel = draw.winning.map(function (n) {
       return FAVOURITES.indexOf(n) !== -1
-        ? n + " (her number, came up " + (repeatCounts[n] || 0) + " times in these draws)"
+        ? n + " 😍 ×" + myNum(repeatCounts[n] || 0)
         : String(n);
     }).join(", ");
     var balls = draw.winning.map(function (n) {
@@ -646,19 +583,16 @@
     var matches = HER_SETS.map(function (set) {
       var count = matchCount(set.numbers, draw.winning);
       return '<p class="match-line"><span class="set-label">' + set.my +
-             '</span> — <span class="count-num">' + myNum(count) + "</span> လုံးတူညီ" +
-             '<span class="en">' + set.en + " — " + count + " matched</span></p>";
+             '</span> — <span class="count-num">' + myNum(count) + "</span> လုံးတူညီ</p>";
     }).join("");
     return '<article class="card history-entry">' +
       '<div class="history-date">' + (p ? dateMy(p) : esc(draw.date)) +
-        '<span class="en">' + (p ? dateEn(p) : "") +
-        (draw.draw ? " · Draw " + esc(draw.draw) : "") + "</span></div>" +
-      '<div class="balls" role="img" aria-label="Winning numbers ' +
+        (draw.draw ? '<span class="draw-no">မဲအမှတ် ' + myNum(draw.draw) + "</span>" : "") + "</div>" +
+      '<div class="balls" role="img" aria-label="ပေါက်ဂဏန်းများ ' +
         esc(ballsLabel) + '">' + balls + "</div>" +
-      '<div class="history-additional"><span>အပိုဂဏန်း' +
-        '<span class="en">Additional number</span></span>' +
-        '<span class="ball gold" role="img" aria-label="Additional number ' +
-        draw.additional + (additionalIsFavourite ? " (her number)" : "") + '">' +
+      '<div class="history-additional"><span>အပိုဂဏန်း</span>' +
+        '<span class="ball gold" role="img" aria-label="အပိုဂဏန်း ' +
+        draw.additional + (additionalIsFavourite ? " 😍" : "") + '">' +
         draw.additional +
         '<span class="plus' + (additionalIsFavourite ? " left" : "") +
         '" aria-hidden="true">+</span>' +
@@ -683,19 +617,16 @@
     /* Next draw */
     var nd = data.nextDraw || {};
     var when = parseDrawDateTime(nd.datetime_sgt);
-    if (nd.label_my || nd.label_en) {
-      els.drawName.innerHTML = esc(nd.label_my || "") +
-        (nd.label_en ? '<span class="en-sub">' + esc(nd.label_en) + "</span>" : "");
+    if (nd.label_my) {
+      els.drawName.textContent = nd.label_my;
       els.drawName.hidden = false;
     } else {
       els.drawName.innerHTML = "";
       els.drawName.hidden = true;
     }
     if (when) {
-      els.drawWhen.innerHTML =
-        dateMy(when.date) + " · " + timeMy(when.hour, when.minute) +
-        '<span class="en">' + dateEn(when.date) + " · " +
-        timeEn(when.hour, when.minute) + " Singapore time</span>";
+      els.drawWhen.textContent =
+        dateMy(when.date) + " · " + timeMy(when.hour, when.minute);
       countdownTarget = when.epoch;
     }
     var estimate = +nd.group1_estimate || 0;
@@ -717,15 +648,14 @@
     var latest = allDraws[0];
     if (latest) {
       var p = parseDateOnly(latest.date);
-      els.resultDate.innerHTML = (p ? dateMy(p) : esc(latest.date)) +
-        '<span class="en">' + (p ? dateEn(p) : "") + "</span>";
+      els.resultDate.textContent = p ? dateMy(p) : latest.date;
       els.winningBalls.setAttribute("aria-label", latest.winning.join(", "));
       els.winningBalls.innerHTML = latest.winning.map(function (n) {
         return '<span class="ball gold">' + n + "</span>";
       }).join("");
       var addIsFavourite = FAVOURITES.indexOf(latest.additional) !== -1;
       els.additionalBall.setAttribute("aria-label",
-        "Additional number " + latest.additional);
+        "အပိုဂဏန်း " + latest.additional);
       els.additionalBall.innerHTML =
         '<span class="ball gold">' + latest.additional +
         '<span class="plus' + (addIsFavourite ? " left" : "") +
@@ -738,7 +668,7 @@
         var count = matchCount(set.numbers, latest.winning);
         if (count >= 3) winners.push({ set: set, matches: count });
         var ballsLabel = set.numbers.map(function (n) {
-          return latest.winning.indexOf(n) !== -1 ? n + " matched" : String(n);
+          return latest.winning.indexOf(n) !== -1 ? n + " တူညီ 😍" : String(n);
         }).join(", ");
         var balls = set.numbers.map(function (n) {
           var matched = latest.winning.indexOf(n) !== -1;
@@ -746,21 +676,17 @@
             (matched ? loveBadge() : "") + "</span>";
         }).join("");
         return '<div class="check">' +
-          '<div class="set-name">' + set.my +
-            '<span class="en-sub">' + set.en + "</span></div>" +
+          '<div class="set-name">' + set.my + "</div>" +
           '<div class="balls small" role="img" aria-label="' + esc(ballsLabel) + '">' +
             balls + "</div>" +
           '<div class="match-count">နောက်ဆုံးထွက်ပေါက်ဂဏာန်းနှင့် ' +
-            '<span class="count-num">' + myNum(count) + "</span> လုံးတူညီ" +
-            '<span class="en">' + count + (count === 1 ? " number" : " numbers") +
-            " matched</span></div></div>";
+            '<span class="count-num">' + myNum(count) + "</span> လုံးတူညီ</div></div>";
       }).join("");
 
       if (winners.length) {
         els.winDetail.textContent = winners.map(function (w) {
           return w.set.my + " — နောက်ဆုံးထွက်ပေါက်ဂဏာန်းနှင့် " +
-            myNum(w.matches) + " လုံးတူညီ 😍 (" + w.set.en + ": " +
-            w.matches + " matched)";
+            myNum(w.matches) + " လုံးတူညီ 😍";
         }).join(" · ");
         els.winBanner.classList.add("show");
       } else {
@@ -773,9 +699,7 @@
                parseDateOnly(latest && latest.date);
     if (asOf) {
       var footerHtml =
-        myNum(asOf.d) + " " + MY_MONTHS[asOf.m - 1] + " " + myNum(asOf.y) + " အထိ" +
-        '<span class="en">As of ' + asOf.d + " " + EN_MONTHS[asOf.m - 1] +
-        " " + asOf.y + "</span>";
+        myNum(asOf.d) + " " + MY_MONTHS[asOf.m - 1] + " " + myNum(asOf.y) + " အထိ";
       for (var i = 0; i < asOfEls.length; i++) asOfEls[i].innerHTML = footerHtml;
     }
 
