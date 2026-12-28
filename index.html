@@ -437,13 +437,21 @@
   .order-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; }
   .order-head .label{ text-align:left; }
   .back-up-button{
-    flex:0 0 auto; padding:9px 18px; cursor:pointer;
-    font-family:inherit; font-size:16px; font-weight:900; color:#123528;
-    background:linear-gradient(180deg,#f0d48c,#c9a45c); border:none; border-radius:999px;
-    box-shadow:0 8px 20px rgba(201,164,92,.35);
+    flex:0 0 auto; padding:8px 4px; cursor:pointer;
+    font-family:inherit; font-size:18px; font-weight:900; color:var(--gold-soft);
+    background:transparent; border:none; box-shadow:none;
+    text-shadow:0 2px 10px rgba(201,164,92,.45);
     -webkit-tap-highlight-color:transparent;
+    animation:back-up-bounce 1.8s ease-in-out infinite;
   }
-  .back-up-button:active{ filter:brightness(.96); }
+  .back-up-button:active{ color:#f0d48c; }
+  @keyframes back-up-bounce{
+    0%, 100%{ transform:translateY(0); }
+    50%{ transform:translateY(-7px); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .back-up-button{ animation:none; }
+  }
   .system-toggle{ display:flex; gap:12px; margin-top:20px; }
   .system-toggle button{
     flex:1; min-height:72px; padding:12px 8px; cursor:pointer;
@@ -746,6 +754,7 @@
   </section>
 
 </main>
+
 
 <script>
 (function () {
@@ -1284,6 +1293,8 @@
     }
   });
 
+  function updateBackUpVisibility() {
+  }
   if (els.backUp) els.backUp.addEventListener("click", function () {
     if (els.favCards) els.favCards.scrollIntoView({ behavior: "smooth", block: "start" });
   });
@@ -1316,6 +1327,7 @@
       'စုစုပေါင်း <span class="total-amount">$' + orderTotal() + "</span>";
     els.sendWhatsApp.disabled = order.length === 0;
     els.sendIMessage.disabled = order.length === 0;
+    updateBackUpVisibility();
     renderFavCards();
   }
 
@@ -1361,6 +1373,7 @@
       tick();
       els.homeView.hidden = true;
       els.buyView.hidden = false;
+      updateBackUpVisibility();
       setBuyExpanded("true");
       window.scrollTo(0, 0);
       els.buyHeading.focus({ preventScroll: true });
@@ -1369,6 +1382,7 @@
   function closeBuy() {
     els.buyView.hidden = true;
     els.homeView.hidden = false;
+    updateBackUpVisibility();
     setBuyExpanded("false");
     els.openBuy.scrollIntoView({ block: "center" });
     els.openBuy.focus({ preventScroll: true });
