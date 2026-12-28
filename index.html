@@ -352,15 +352,57 @@
   .show-more-button .my{ display:block; font-size:clamp(22px,6vw,27px); font-weight:800; line-height:1.5; }
 
   /* ---------- buy tickets ---------- */
-  .buy-home-button{
-    background:linear-gradient(180deg,#f0d48c,#c9a45c); color:#123528;
-    border:2px solid #f0d48c;
-    box-shadow:0 14px 34px rgba(201,164,92,.35);
-    font-weight:900;
+  .buy-ticket{
+    position:relative; display:block; width:100%;
+    border:none; background:transparent; padding:0; margin-bottom:20px;
+    font-family:inherit; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
   }
-  .buy-home-button .my{ font-size:clamp(26px,7vw,32px); font-weight:900; letter-spacing:.5px; }
-  .buy-home-button:active{ background:linear-gradient(180deg,#e6c87a,#b8934a); }
-  .buy-home-button .arrow{ background:#123528; border:2px solid #123528; color:#f0d48c; box-shadow:none; }
+  .buy-ticket:focus-visible{ outline:3px solid var(--gold-soft); outline-offset:3px; border-radius:18px; }
+  .buy-ticket:active .buy-ticket-inner{ filter:brightness(.96); }
+  .buy-ticket-inner{
+    display:flex; align-items:stretch;
+    border-radius:18px; overflow:hidden;
+    box-shadow:0 16px 36px rgba(0,0,0,.45);
+  }
+  .buy-ticket-body{
+    flex:1; min-width:0;
+    background:linear-gradient(180deg,#f0d48c,#c9a45c); color:#123528;
+    padding:20px 10px 20px 22px; text-align:left;
+  }
+  .buy-ticket-eyebrow{ display:block; font-size:13px; letter-spacing:3px; font-weight:700; }
+  .buy-ticket .my{
+    display:block; font-size:clamp(25px,6.8vw,30px); font-weight:900;
+    line-height:1.45; margin-top:4px;
+  }
+  .buy-ticket-numbers{
+    display:block; font-size:15px; font-weight:700;
+    letter-spacing:4px; margin-top:6px; font-variant-numeric:tabular-nums;
+  }
+  .buy-ticket-perf{
+    width:0; border-left:3px dashed rgba(18,53,40,.55);
+    background:linear-gradient(180deg,#f0d48c,#c9a45c);
+  }
+  .buy-ticket-stub{
+    width:74px; flex:0 0 74px;
+    background:linear-gradient(180deg,#e6c87a,#b8934a); color:#123528;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  }
+  .buy-ticket-stub .love{ font-size:30px; line-height:1.2; }
+  .buy-ticket-stub .arrow{ font-size:22px; font-weight:900; line-height:1.2; }
+  .buy-ticket-notch{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:2;
+    width:22px; height:22px; border-radius:50%; background:#072a21;
+  }
+  .buy-ticket-notch.left{ left:-11px; }
+  .buy-ticket-notch.right{ right:-11px; }
+  .buy-ticket.mid{ width:86%; margin-left:auto; margin-right:auto; }
+  .buy-ticket.small .buy-ticket-body{ padding:16px 10px 16px 22px; }
+  .buy-ticket.small .buy-ticket-eyebrow{ font-size:12px; }
+  .buy-ticket.small .my{ font-size:clamp(22px,6vw,26px); margin-top:3px; }
+  .buy-ticket.small .buy-ticket-stub{ width:66px; flex-basis:66px; }
+  .buy-ticket.small .buy-ticket-stub .love{ font-size:26px; }
+  .buy-ticket.small .buy-ticket-stub .arrow{ font-size:20px; }
   .buy-head{ text-align:center; padding:2px 0 24px; }
   .buy-head h2{ font-family:Georgia, "Times New Roman", "Noto Sans Myanmar", serif; margin:0; font-size:clamp(28px,7.6vw,36px); font-weight:800; line-height:1.45; }
   .buy-head h2:focus{ outline:none; }
@@ -510,6 +552,23 @@
     <div class="title-rule" aria-hidden="true">✦</div>
   </header>
 
+  <button type="button" class="buy-ticket small mid"
+          aria-controls="buyView" aria-expanded="false" aria-label="ထီလက်မှတ်ဝယ်ရန်">
+    <span class="buy-ticket-inner">
+      <span class="buy-ticket-body">
+        <span class="buy-ticket-eyebrow" aria-hidden="true">TOTO</span>
+        <span class="my">ထီလက်မှတ်ဝယ်ရန်</span>
+      </span>
+      <span class="buy-ticket-perf" aria-hidden="true"></span>
+      <span class="buy-ticket-stub" aria-hidden="true">
+        <span class="love">😍</span>
+        <span class="arrow">→</span>
+      </span>
+    </span>
+    <span class="buy-ticket-notch left" aria-hidden="true"></span>
+    <span class="buy-ticket-notch right" aria-hidden="true"></span>
+  </button>
+
   <!-- Win banner: appears here only when a set matches 3 or more numbers -->
   <section class="win-banner" id="winBanner" aria-live="polite">
     <div class="win-my">😍 ဆုပေါက်ပြီ! 😍</div>
@@ -538,10 +597,21 @@
     <div class="sales-closed" id="salesClosed" hidden>ဒီမဲအတွက် ရောင်းချမှု ပိတ်သွားပါပြီ</div>
   </section>
 
-  <button type="button" class="history-button buy-home-button" id="openBuy"
-          aria-controls="buyView" aria-expanded="false">
-    <span class="my">ထီလက်မှတ်ဝယ်ရန်</span>
-    <span class="arrow" aria-hidden="true">→</span>
+  <button type="button" class="buy-ticket small mid" id="openBuy"
+          aria-controls="buyView" aria-expanded="false" aria-label="ထီလက်မှတ်ဝယ်ရန်">
+    <span class="buy-ticket-inner">
+      <span class="buy-ticket-body">
+        <span class="buy-ticket-eyebrow" aria-hidden="true">TOTO</span>
+        <span class="my">ထီလက်မှတ်ဝယ်ရန်</span>
+      </span>
+      <span class="buy-ticket-perf" aria-hidden="true"></span>
+      <span class="buy-ticket-stub" aria-hidden="true">
+        <span class="love">😍</span>
+        <span class="arrow">→</span>
+      </span>
+    </span>
+    <span class="buy-ticket-notch left" aria-hidden="true"></span>
+    <span class="buy-ticket-notch right" aria-hidden="true"></span>
   </button>
 
   <section class="card" aria-label="နောက်ဆုံး ရလဒ်">
@@ -564,6 +634,23 @@
           aria-controls="historyView" aria-expanded="false">
     <span class="my">လွန်ခဲ့သောရက်များမှ ရလဒ်များ</span>
     <span class="arrow" aria-hidden="true">→</span>
+  </button>
+
+  <button type="button" class="buy-ticket small mid"
+          aria-controls="buyView" aria-expanded="false" aria-label="ထီလက်မှတ်ဝယ်ရန်">
+    <span class="buy-ticket-inner">
+      <span class="buy-ticket-body">
+        <span class="buy-ticket-eyebrow" aria-hidden="true">TOTO</span>
+        <span class="my">ထီလက်မှတ်ဝယ်ရန်</span>
+      </span>
+      <span class="buy-ticket-perf" aria-hidden="true"></span>
+      <span class="buy-ticket-stub" aria-hidden="true">
+        <span class="love">😍</span>
+        <span class="arrow">→</span>
+      </span>
+    </span>
+    <span class="buy-ticket-notch left" aria-hidden="true"></span>
+    <span class="buy-ticket-notch right" aria-hidden="true"></span>
   </button>
 
   <footer class="as-of"></footer>
@@ -1228,18 +1315,24 @@
   renderOrder();
 
   /* Home <-> buy tickets navigation */
-  els.openBuy.addEventListener("click", function () {
-    tick();
-    els.homeView.hidden = true;
-    els.buyView.hidden = false;
-    els.openBuy.setAttribute("aria-expanded", "true");
-    window.scrollTo(0, 0);
-    els.buyHeading.focus({ preventScroll: true });
+  var buyTickets = document.querySelectorAll(".buy-ticket");
+  function setBuyExpanded(value) {
+    buyTickets.forEach(function (btn) { btn.setAttribute("aria-expanded", value); });
+  }
+  buyTickets.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tick();
+      els.homeView.hidden = true;
+      els.buyView.hidden = false;
+      setBuyExpanded("true");
+      window.scrollTo(0, 0);
+      els.buyHeading.focus({ preventScroll: true });
+    });
   });
   function closeBuy() {
     els.buyView.hidden = true;
     els.homeView.hidden = false;
-    els.openBuy.setAttribute("aria-expanded", "false");
+    setBuyExpanded("false");
     els.openBuy.scrollIntoView({ block: "center" });
     els.openBuy.focus({ preventScroll: true });
   }
