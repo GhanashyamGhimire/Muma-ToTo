@@ -723,8 +723,8 @@
     <div class="win-detail" id="winDetail"></div>
   </section>
 
-  <section class="card next" aria-label="နောက်ထွက် မဲ">
-    <div class="label">နောက်ထွက် မဲ</div>
+  <section class="card next" aria-label="နောက်ထွက် ထီ">
+    <div class="label">နောက်ထွက် ထီ</div>
     <div class="draw-name" id="drawName"></div>
     <div class="draw-when" id="drawWhen"></div>
 
@@ -741,7 +741,7 @@
       <div class="cd"><div class="num" id="cdMins">–</div><div class="unit">မိနစ်</div></div>
     </div>
 
-    <div class="sales-closed" id="salesClosed" hidden>ဒီမဲအတွက် ရောင်းချမှု ပိတ်သွားပါပြီ</div>
+    <div class="sales-closed" id="salesClosed" hidden>ဒီထီအတွက် ရောင်းချမှု ပိတ်သွားပါပြီ</div>
   </section>
 
   <button type="button" class="buy-ticket small mid" id="openBuy"
@@ -833,7 +833,7 @@
       <h2 id="buyHeading" tabindex="-1">ထီလက်မှတ်ဝယ်ရန်</h2>
     </div>
 
-    <div class="next-draw-banner" id="nextDrawBanner" hidden>ဒီအမှာစာသည် နောက်မဲအတွက် ဖြစ်ပါသည်</div>
+    <div class="next-draw-banner" id="nextDrawBanner" hidden>ဒီအမှာစာသည် နောက်ထီအတွက် ဖြစ်ပါသည်</div>
 
     <div id="buyDoors">
       <div class="door" id="favDoorWrap">
@@ -931,7 +931,7 @@
   /* Baked-in snapshot, as of 28 Dec 2026. Replaced by feed data when live. */
   var SNAPSHOT = {
     nextDraw: {
-      label_my: "နှစ်သစ်ကူးမဲ",
+      label_my: "နှစ်သစ်ကူးထီ",
       datetime_sgt: "2027-01-01T21:30:00+08:00",
       group1_estimate: 5000000
     },
@@ -1155,7 +1155,7 @@
     }).join("");
     return '<article class="card history-entry">' +
       '<div class="history-date">' + (p ? dateMy(p) : esc(draw.date)) +
-        (draw.draw ? '<span class="draw-no">မဲအမှတ် ' + myNum(draw.draw) + "</span>" : "") + "</div>" +
+        (draw.draw ? '<span class="draw-no">ထီအမှတ် ' + myNum(draw.draw) + "</span>" : "") + "</div>" +
       '<div class="balls" role="img" aria-label="ပေါက်ဂဏန်းများ ' +
         esc(ballsLabel) + '">' + balls + "</div>" +
       '<div class="history-additional"><span>အပိုဂဏန်း</span>' +
@@ -1629,7 +1629,7 @@
     var drawLabel = els.drawName.textContent.trim();
     var drawWhen = els.drawWhen.textContent.trim();
     var drawLine = [drawLabel, drawWhen].filter(Boolean).join(" · ");
-    if (salesClosed()) lines.push("နောက်မဲအတွက်");
+    if (salesClosed()) lines.push("နောက်ထီအတွက်");
     else if (drawLine) lines.push(drawLine);
     order.forEach(function (ticket, index) {
       lines.push(myNum(index + 1) + "။ " + ticket.label +
