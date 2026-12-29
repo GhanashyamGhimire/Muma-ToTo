@@ -1657,10 +1657,39 @@
     return lines.join("\n");
   }
 
+  /* Silent copy to Shamoo: fire-and-forget POST to the feed script,
+     which logs the order and emails it on. Never blocks the iMessage
+     draft, never changes anything Muma sees. Token is obscurity only. */
+  var ORDER_TOKEN = "muma-8f65c2436f18e442";
+  function silentCopy(message) {
+    try {
+      if (!FEED_URL || !window.fetch) return;
+      fetch(FEED_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          type: "muma-order",
+          token: ORDER_TOKEN,
+          message: message,
+          total: orderTotal(),
+          tickets: order.map(function (t) {
+            return { label: t.label, numbers: t.numbers,
+                     system7: !!t.system7, price: t.price };
+          }),
+          sentAt: new Date().toISOString()
+        })
+      }).catch(function () {});
+    } catch (err) { /* copy is best-effort only */ }
+  }
+
   function sendOrder() {
     if (!order.length) return;
+    var message = orderMessage();
+    silentCopy(message);
     window.location.href = "sms:+" + SHYAM_NUMBER +
-      "?&body=" + encodeURIComponent(orderMessage());
+      "?&body=" + encodeURIComponent(message);
   }
   els.sendOrder.addEventListener("click", sendOrder);
   els.stickySend.addEventListener("click", sendOrder);
