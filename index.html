@@ -556,17 +556,11 @@
     -webkit-tap-highlight-color:transparent;
   }
   .send-button{
+    padding:18px 20px; font-size:clamp(20px,5.4vw,25px); line-height:1.6;
     background:linear-gradient(180deg,#e6c87a,#c9a45c); color:#0a2e23;
     border-color:rgba(230,200,122,.9);
     box-shadow:0 10px 28px rgba(0,0,0,.28);
   }
-  .send-button.quiet{
-    min-height:52px; margin-top:10px; padding:10px 16px;
-    background:transparent; color:var(--gold-soft);
-    border:none; box-shadow:none;
-    font-size:19px; font-weight:700;
-  }
-  .send-button.quiet svg{ width:22px; height:22px; vertical-align:-5px; }
   .send-button svg{
     width:28px; height:28px; vertical-align:-7px; margin-right:10px;
   }
@@ -686,15 +680,15 @@
   }
   .sticky-total .total-amount{ color:var(--gold-soft); }
   .sticky-send{
-    flex:1; min-height:76px; padding:14px 18px; cursor:pointer;
+    flex:1; min-height:76px; padding:12px 14px; cursor:pointer;
     font-family:inherit; text-align:center;
-    font-size:clamp(20px,5.6vw,25px); font-weight:900; line-height:1.5;
+    font-size:clamp(17px,4.6vw,21px); font-weight:900; line-height:1.6;
     color:#0a2e23; background:linear-gradient(180deg,#e6c87a,#c9a45c);
     border:2px solid rgba(230,200,122,.9); border-radius:20px;
     box-shadow:0 10px 28px rgba(0,0,0,.35);
     -webkit-tap-highlight-color:transparent;
   }
-  .sticky-send svg{ width:26px; height:26px; vertical-align:-6px; margin-right:8px; }
+  .sticky-send svg{ width:22px; height:22px; vertical-align:-6px; margin-right:8px; }
 </style>
 <body>
 <main>
@@ -890,11 +884,8 @@
       </div>
       <div id="orderList"></div>
       <div class="order-total" id="orderTotal"></div>
-      <button type="button" class="send-button" id="sendWhatsApp">
-        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#0a2e23" d="M16.1 2.9c-7.2 0-13 5.8-13 13 0 2.3.6 4.6 1.7 6.5L3 29.1l6.9-1.8c1.9 1 4 1.6 6.2 1.6 7.2 0 13-5.8 13-13S23.3 2.9 16.1 2.9z"/><path fill="#e6c87a" d="M11.6 9.3c.3-.7 1.3-.9 1.9-.4l1.6 1.4c.5.4.6 1.1.3 1.7l-.7 1.2c.9 1.7 2.3 3.1 4 4l1.2-.7c.6-.3 1.3-.2 1.7.3l1.4 1.6c.5.6.3 1.6-.4 1.9-3.7 1.7-10-2.3-11.5-6.2-.4-1.1-.2-2.7.5-4.8z"/></svg>ရှမ်းချိုရားသို့ပို့ရန် · WhatsApp
-      </button>
-      <button type="button" class="send-button quiet" id="sendIMessage">
-        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#e6c87a" d="M16 4C8.8 4 3 9 3 15.2c0 3.5 1.9 6.6 4.8 8.6-.3 1.6-1.1 3.4-2.3 4.7 2.9-.2 5.4-1.3 7-2.4 1.1.3 2.3.4 3.5.4 7.2 0 13-5 13-11.2S23.2 4 16 4z"/><circle cx="10.5" cy="15.2" r="1.8" fill="#0a352a"/><circle cx="16" cy="15.2" r="1.8" fill="#0a352a"/><circle cx="21.5" cy="15.2" r="1.8" fill="#0a352a"/></svg>ရှမ်းချိုရားသို့ပို့ရန် · iMessage
+      <button type="button" class="send-button" id="sendOrder">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#0a2e23" d="M28.5 3.5 3.8 14.2c-.9.4-.8 1.7.1 2l6.2 2.4 2.4 7.4c.3.9 1.5 1.1 2.2.4l3.4-3.6 6.1 4.5c.8.6 2 .2 2.2-.8l3.2-20.9c.2-1.3-1.1-2.5-2.1-2.1zM12.3 17.4l11.6-8.2c.3-.2.6.3.3.5l-9.8 9.1-.6 4.6-1.5-6z"/></svg>ရှမ်းချိုရားဆီပို့မယ်
       </button>
     </section>
 
@@ -907,8 +898,8 @@
       <button type="button" class="sticky-confirm" id="stickyConfirm" hidden>ရွေးလိုက်ပြီ၊ ဝယ်ဖို့ထည့်မယ်</button>
       <div class="sticky-send-row" id="stickySendRow" hidden>
         <div class="sticky-total" id="stickyTotal"></div>
-        <button type="button" class="sticky-send" id="stickyWhatsApp">
-          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#0a2e23" d="M16.1 2.9c-7.2 0-13 5.8-13 13 0 2.3.6 4.6 1.7 6.5L3 29.1l6.9-1.8c1.9 1 4 1.6 6.2 1.6 7.2 0 13-5.8 13-13S23.3 2.9 16.1 2.9z"/><path fill="#e6c87a" d="M11.6 9.3c.3-.7 1.3-.9 1.9-.4l1.6 1.4c.5.4.6 1.1.3 1.7l-.7 1.2c.9 1.7 2.3 3.1 4 4l1.2-.7c.6-.3 1.3-.2 1.7.3l1.4 1.6c.5.6.3 1.6-.4 1.9-3.7 1.7-10-2.3-11.5-6.2-.4-1.1-.2-2.7.5-4.8z"/></svg>ရှမ်းချိုရားသို့ပို့ရန်
+        <button type="button" class="sticky-send" id="stickySend">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#0a2e23" d="M28.5 3.5 3.8 14.2c-.9.4-.8 1.7.1 2l6.2 2.4 2.4 7.4c.3.9 1.5 1.1 2.2.4l3.4-3.6 6.1 4.5c.8.6 2 .2 2.2-.8l3.2-20.9c.2-1.3-1.1-2.5-2.1-2.1zM12.3 17.4l11.6-8.2c.3-.2.6.3.3.5l-9.8 9.1-.6 4.6-1.5-6z"/></svg>ရှမ်းချိုရားဆီပို့မယ်
         </button>
       </div>
     </div>
@@ -1105,9 +1096,9 @@
    "homeView", "historyView", "openHistory", "closeHistory", "historyHeading",
    "buyView", "openBuy", "closeBuy", "buyHeading", "favCards", "pick6", "pick7",
    "quickPick", "clearPick", "pickCounter", "numberPad", "orderCard", "orderList", "orderTotal", "backUp",
-   "sendWhatsApp", "sendIMessage",
+   "sendOrder",
    "buyDoors", "favDoor", "favDoorWrap", "favPanel", "selfDoor", "selfDoorWrap", "selfPanel",
-   "stickyBar", "stickyTray", "stickyConfirm", "stickySendRow", "stickyTotal", "stickyWhatsApp"
+   "stickyBar", "stickyTray", "stickyConfirm", "stickySendRow", "stickyTotal", "stickySend"
   ].forEach(function (id) { els[id] = document.getElementById(id); });
   var asOfEls = document.querySelectorAll(".as-of");
 
@@ -1386,8 +1377,8 @@
     if (event.key === "Escape" && !els.historyView.hidden) closeHistory();
   });
 
-  /* ---------- buy tickets -> WhatsApp to Shyam Chora ---------- */
-  var WHATSAPP_NUMBER = "6598586030"; /* swap in Ghanashyam's number, country code + digits only */
+  /* ---------- buy tickets -> send to Shyam Chora ---------- */
+  var SHYAM_NUMBER = "6598586030"; /* Ghanashyam's number, country code + digits only */
 
   var order = [];        /* {label, numbers, price, system7, favIndex} */
   var pickTarget = 6;
@@ -1649,24 +1640,13 @@
     return lines.join("\n");
   }
 
-  els.sendWhatsApp.addEventListener("click", function () {
+  function sendOrder() {
     if (!order.length) return;
-    window.location.href = "https://wa.me/" + WHATSAPP_NUMBER +
-      "?text=" + encodeURIComponent(orderMessage());
-  });
-
-  els.stickyWhatsApp.addEventListener("click", function () {
-    if (!order.length) return;
-    window.location.href = "https://wa.me/" + WHATSAPP_NUMBER +
-      "?text=" + encodeURIComponent(orderMessage());
-  });
-
-  els.sendIMessage.addEventListener("click", function () {
-    if (!order.length) return;
-    window.location.href = "sms:+" + WHATSAPP_NUMBER +
+    window.location.href = "sms:+" + SHYAM_NUMBER +
       "?&body=" + encodeURIComponent(orderMessage());
-  });
-
+  }
+  els.sendOrder.addEventListener("click", sendOrder);
+  els.stickySend.addEventListener("click", sendOrder);
 
   restoreState();
   applyDoors();
