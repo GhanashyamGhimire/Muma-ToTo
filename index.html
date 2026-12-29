@@ -1441,6 +1441,14 @@
   }
   els.favDoor.addEventListener("click", function () { toggleDoor("fav"); });
   els.selfDoor.addEventListener("click", function () { toggleDoor("self"); });
+  /* After a ticket lands in the order card, fold both doors back to the
+     clean two-door view, so "add more" scrolls up to a fresh choice.
+     Collapse before render/scroll: layout settles first, and the
+     saveState() inside renderOrder persists the folded state. */
+  function collapseDoors() {
+    openDoor = null;
+    applyDoors();
+  }
 
   /* One obvious next action, always on screen once she starts picking */
   function updateSticky() {
@@ -1510,6 +1518,7 @@
         else order.push({ label: HER_SETS[index].my,
                           numbers: HER_SETS[index].numbers.slice(),
                           price: 1, system7: false, favIndex: index });
+        if (adding) collapseDoors(); /* deselect keeps door open: she sees the change */
         renderOrder();
         if (adding && els.orderList) {
           var card = els.orderList.closest(".card") || els.orderList;
@@ -1578,6 +1587,7 @@
                  price: pickTarget === 7 ? 7 : 1,
                  system7: pickTarget === 7, favIndex: -1 });
     picked = [];
+    collapseDoors();
     renderPad();
     renderOrder();
     if (els.orderList) {
