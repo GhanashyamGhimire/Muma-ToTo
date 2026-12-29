@@ -675,6 +675,11 @@
     color:var(--gold-soft); background:rgba(4,26,20,.6);
     border:2px solid var(--gold); border-radius:20px;
     -webkit-tap-highlight-color:transparent;
+    animation:addGlow 2.2s ease-in-out infinite;
+  }
+  @keyframes addGlow{
+    0%,100%{ box-shadow:0 0 0 rgba(230,200,122,0), inset 0 0 0 rgba(230,200,122,0); border-color:var(--gold); }
+    50%{ box-shadow:0 0 22px rgba(230,200,122,.55), inset 0 0 14px rgba(230,200,122,.22); border-color:#f0d48c; }
   }
   .sticky-add:active{ background:rgba(201,164,92,.25); }
   .sticky-send{
